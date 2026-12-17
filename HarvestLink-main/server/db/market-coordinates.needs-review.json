@@ -1,0 +1,752 @@
+[
+  {
+    "name": "APMC Karjat",
+    "district": "Ahilyanagar",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 02160300: karjat Dist Ahmednagar, Karjat(Nager), PIN 414402); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Rahata",
+    "district": "Ahilyanagar",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 02161400: मुख्य बाजार आवार साकुरी-राहाता\nता.राहाता जि.अहिल्यानगर, Rahata, PIN 423107); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Shrirampur",
+    "district": "Ahilyanagar",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 02161200: कृषी उत्पन्न बाजार समिती, श्रीरामपुर, नेवासा रोड श्रीरामपूर जिल्हा अहमदनगर, Shrirampur, PIN 413709); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "Karjat(Rashin)",
+    "district": "Ahilyanagar",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 02160300: karjat Dist Ahmednagar, Karjat(Nager), PIN 414402); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "Shevgaon(Bodhegaon)",
+    "district": "Ahilyanagar",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 02161000: नगर रोड शेवगाव ता.शेवगाव जिल्हा-अहमदनगर., Shevgaon, PIN 414502); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "Akola(Borgaon Manju)",
+    "district": "Akola",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 05320100: MEHATA MILL ROAD,, Akola, PIN 444003); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC Akola",
+    "district": "Akola",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 05320100: MEHATA MILL ROAD,, Akola, PIN 444003); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC Murtizapur",
+    "district": "Akola",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 05320900: behind bus stand, Station Area Murizapur, Murtizapur, PIN 444107); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC Chandur Bazar",
+    "district": "Amarawati",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 05330500: Madhan Road, Chandur Bazar \nTq. Chandur Bazar Dist. Amravati, Chandur Bajar, PIN 444704); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "Varud(Rajura Bazar)",
+    "district": "Amarawati",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 05331200: AGRICULTURAL PRODUCE MARKET COMMITTEE,WARUD Ta. WARUD\nDIST- AMRAVATI, Varud, PIN 444906); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Tumsar",
+    "district": "Bhandara",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 06361000: जयप्रकाश मार्केट यार्ड, भंडारा रोड तुमसर, Tumsar, PIN 441912); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Chikali",
+    "district": "Buldhana",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 05340100: Old Mehekar Raod,\nJaystamb Chauk\nChikhali Dist-buldana, Chikhali, PIN 443201); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Deoulgaon Raja",
+    "district": "Buldhana",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 05340200: कृषी उत्पन्न बाजार समिती, देऊळगांवराजा,जि. बुलडाणा, Deulgaon Raja, PIN 443204); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC  Chimur",
+    "district": "Chandrapur",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 06370300: APMC CHIMUR TA CHIMUR\nDIST CHANDRAPUR, Chimur, PIN 442903); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC  Rajura",
+    "district": "Chandrapur",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 06370600: भवानी माता मंदिराचे बाजुला, गडचांदुर रोड, राजुरा, ता. राजुरा, जि. चंदपुर, Rajura, PIN 442905); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC Nagbhid",
+    "district": "Chandrapur",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 06370500: मु.पो.तह. नागभीड जिल्हा चंद्रपूर, Nagbhid, PIN 441205); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC Gangapur",
+    "district": "Chattrapati Sambhajinagar",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 04250200: ता.गंगापूर, जि.औरंगाबाद, Gangapur, PIN 431109); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC Murum",
+    "district": "Dharashiv",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 04300300: कृषी उत्पन्न बाजार समिती, मुरुम ता.उमरगा जि.उर-मानाबाद, Murum, PIN 413605); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC Tuljapur",
+    "district": "Dharashiv",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 04300600: कृषी उत्पन्न बाजार समिती, लातूर रोड, तुळजापूर, जि. उस्मानाबाद, Tuljapur, PIN 413601); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Umarga",
+    "district": "Dharashiv",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 04300700: MANURKAR COMPLEX, MAIN ROAD, Umarga, PIN 413606); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC Dhule",
+    "district": "Dhule",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 02170100: PAROLA ROAD, Dhule, PIN 424001); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Armori",
+    "district": "Gadchiroli",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 06380100: कृषि उत्पन्न बाजार समिती आरमोरी  जिल्हा - गडचिरोली, Armori, PIN 441208); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "Armori(Desaiganj)",
+    "district": "Gadchiroli",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 06380100: कृषि उत्पन्न बाजार समिती आरमोरी  जिल्हा - गडचिरोली, Armori, PIN 441208); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Gondiya",
+    "district": "Gondiya",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 06360400: मोक्षधाम रोड, सावराटोली गोंदिया ४४१६०१, Gondiya, PIN 441601); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Goregaon",
+    "district": "Gondiya",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 06361200: कृषी उत्पन्न बाजार समिती, गोरेगाव जि. गोंदिया, Goregaon, PIN 441801); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Bhusaval",
+    "district": "Jalgaon",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 02180200: TIMBER MARKET, Bhusaval, PIN 425201); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Jalgaon",
+    "district": "Jalgaon",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 02180700: कृषि उत्पन्न बाजार समिती, जळगाव अजिंठा रोड, एम.आय.डी.सी.जळगाव, Jalgaon, PIN 425003); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC Ghansawangi",
+    "district": "Jalna",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 04270700: मु.पो.कुंभारपिंपळगांव ता.घनसावंगी जि.जालना, Ghansawangi (kumbhar), PIN 431211); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Ahmedpur",
+    "district": "Latur",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 04280100: NEW MONDHA AHMEDPUR, Ahmedpur, PIN 413515); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Chakur",
+    "district": "Latur",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 04280800: latur nanded raod chakur, Chakur, PIN 413513); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Udgir",
+    "district": "Latur",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 04280700: ता.उदगीर, Udgir, PIN 413517); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC Hingna",
+    "district": "Nagpur",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 06391100: मु. पो. वानाडोंगरी (महाजनवाडी) ता. हिंगणा जि. नागपूर, Hingna, PIN 441110); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Kalmeshwar",
+    "district": "Nagpur",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 06390200: कृषि उत्पन्न बाजार समिती कळमेश्वर ता.कळमेश्वर जि. नागपूर, Kalmeshwar, PIN 441501); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC Kamthi",
+    "district": "Nagpur",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 06391200: shukrawari bajar hocky building  samor kamptee, Kamthi, PIN 441002); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Nagpur",
+    "district": "Nagpur",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 06390500: PANDIT JAWAHARLAL NEHRU,, Nagpur, PIN 440035); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC Savner",
+    "district": "Nagpur",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 06390800: मेन राेड सावनेर, ता.सावनेर, जी.नागपूर, Savner, PIN 441107); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Umared",
+    "district": "Nagpur",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 06390900: STATION ROAD, Umred, PIN 441203); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Bhokar",
+    "district": "Nanded",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 04290100: नवा मोंढा, भोकर तालुका भोकर जिल्हा नांदेड, Bhokar, PIN 431801); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "Hadgaon(Tamsa)",
+    "district": "Nanded",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 04290400: दत्तबर्डी रोड हदगाव,ता.हदगाव जि.नांदेड., Hadgaon); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Devala",
+    "district": "Nashik",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 02191500: कृषी उत्पन्न बाजार समिती, देवळा, Devala, PIN 423102); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC Malegaon",
+    "district": "Nashik",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 02190500: CAMP ROAD, POST BOX NO 53, Malegaon(Nashik), PIN 423203); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Manmad",
+    "district": "Nashik",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 02190600: चांदवड रोड, मनमाड ता.नांदगाव, जिल्हा - नाशिक, Manmad, PIN 423104); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Nandgaon",
+    "district": "Nashik",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 02190700: येवला रोड , नांदगांव ता.नांदगांव जि.नाशिक, Nandgaon, PIN 423106); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC Pimpalgaon Baswant",
+    "district": "Nashik",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 02191300: जाेपुळराेड,ता.निफाड, जि.नाशिक, Pimpalgaon basawant, PIN 422209); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Sinner",
+    "district": "Nashik",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 02191000: BAVI VES MAIN MARKET YARD,, Sinner, PIN 422103); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Yeola",
+    "district": "Nashik",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 02191100: कृषि उत्पन्न बाजार समिती, येवला येवला - मनमाड रोड, येवला ता. येवला जि. नाशिक, Yeola, PIN 423401); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC  VASAI",
+    "district": "Palghar",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 01140600: को-ऑप.संकूल, दुसरा माळा, भाबोळा नाका, सांडोर, ता.वसई, जि.पालघर., Vasai, PIN 401207); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Palghar",
+    "district": "Palghar",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 01140400: AT-Post-Vevoor, Nandore Naka, Tal-Dist-Palghar., Palghar(Bevur), PIN 401404); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC Jintur",
+    "district": "Parbhani",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 04310500: कृषी उत्पन्न बाजार समिती, जिंतूर ता.जिंतुर, जि.परभणी. am_jintur@msamb.com, Jintur, PIN 431509); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Manwat",
+    "district": "Parbhani",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 04310700: Shri Chatrapati Shivaji Maharaj Market Yaard Manwat.Dist.Parbhani., Manwat, PIN 431505); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Palam",
+    "district": "Parbhani",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 04311500: ता.पालम,जि.परभणी, Palam, PIN 431720); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Pathari",
+    "district": "Parbhani",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 04311300: कृषी उत्पन्न बाजार समिती, पाथरी, जि.परभणी., Pathari, PIN 431506); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Indapur",
+    "district": "Pune",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 03210400: MAIN MARKET YARD , PUNE SOLAPU, Indapur, PIN 413106); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "Pune(Moshi)",
+    "district": "Pune",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 03210900: SHRI SHIVAJI MARKET YARD, Pune, PIN 411037); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.openstreetmap.org/node/8792379702",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "Pune(Pimpri)",
+    "district": "Pune",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 03210900: SHRI SHIVAJI MARKET YARD, Pune, PIN 411037); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.openstreetmap.org/way/359539613",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Alibagh",
+    "district": "Raigad",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 01120100: THIKARUL NAKA, Alibag, PIN 402201); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC Mangaon",
+    "district": "Raigad",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 01120500: मु.पो,ता मानागाव, Mangaon(Bhadav), PIN 402104); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Murud",
+    "district": "Raigad",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 01120600: मु. पाे. ता. मुरुड, जि. रायगड., Murud, PIN 402401); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Panvel",
+    "district": "Raigad",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 01120700: MARKET YARD, SAHAKAR NAGAR, Panvel, PIN 410206); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.openstreetmap.org/node/4648281993",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Ratnagiri (Nachane)",
+    "district": "Ratnagiri",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 01130100: NACHANE ROAD, SHANTINAGER NACH, Ratnagiri(Nachane), PIN 415639); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC Islampur",
+    "district": "Sangli",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 03220200: MARKET YARD, Islampur, PIN 415409); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC Vita",
+    "district": "Sangli",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 03220500: मु.पो.विटा ता.खानापूर जि.सांगली, Vita, PIN 415311); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC Satara",
+    "district": "Satara",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 03230800: MARKET YARD, Satara, PIN 415001); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.openstreetmap.org/way/452612760",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Vaduj",
+    "district": "Satara",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 03230900: वडुज ता.खटाव जिल्हा सातारा, Vaduj, PIN 415506); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Vai",
+    "district": "Satara",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 03231000: VAI SATARA ROAD, SONGIRWADI, Vai, PIN 412803); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC Dudhani",
+    "district": "Solapur",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 03241100: श्री शांतलिंगेश्वर मार्केट यार्ड दुधनी ता. अक्कलकोट जि. सोलापुर, Dudhani, PIN 413220); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC Karmala",
+    "district": "Solapur",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 03240400: INDIRA GANDHI MARKET YARD, Karmala, PIN 413203); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC Mangal Wedha",
+    "district": "Solapur",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 03240600: MANGALWEDA PANDHARPUR ROAD, MA, Mangalwedha, PIN 413305); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "APMC Murbad",
+    "district": "Thane",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 01140300: मुरबाड सरकारी दवाखान्या समोर शेळकेपाडा मुरबाड ता मुरबाड जि ठाणे, Murbad, PIN 421401); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Ashti",
+    "district": "Wardha",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 06400200: पोलीस स्टेशन जवळ\nमु.पो.ता.आष्टी, Ashti (Wardha), PIN 442202); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Manora",
+    "district": "Washim",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 05320800: कृषि उत्पन्न बाजार समिती मानोरा जि.वाशिम, Manora, PIN 444404); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Risod",
+    "district": "Washim",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 05321100: CIVIL LINE RISOD, Risod, PIN 444506); no OpenStreetMap or official .gov.in yard polygon/pin verified yet (third-party geocoder & city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T19:35:24.564Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM/Trusted-Domain verifier"
+  },
+  {
+    "name": "Krushna Krishi Bazar, Washim",
+    "district": "Washim",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 05321300: NEAR HINGOLI NAKA, HINGOLI ROA, Washim, PIN 444505); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Ralegaon",
+    "district": "Yavatmal",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 05351000: कृषी उत्पन्न बाजार समिती, राळेगांव ता. राळेगांव जिल्हा यवतमाळ, Ralegaon, PIN 445402); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  },
+  {
+    "name": "APMC Yavatmal",
+    "district": "Yavatmal",
+    "state": "Maharashtra",
+    "reason": "MSAMB official yard profile verified (Code 05351300: कृषी उत्पन्न बाजार समिती,धांमणगांव रोङ,यवतमाळ, Yeotmal, PIN 445001); awaiting exact yard GPS/polygon coordinates (city-center excluded)",
+    "source": "Maharashtra State Agricultural Marketing Board (MSAMB) + OpenStreetMap",
+    "sourceUrl": "https://www.msamb.com/ApmcDetail/Profile",
+    "reviewedAt": "2026-12-17T18:39:34.218Z",
+    "reviewedBy": "MSAMB Official APMC Directory + Automated OSM verifier"
+  }
+]

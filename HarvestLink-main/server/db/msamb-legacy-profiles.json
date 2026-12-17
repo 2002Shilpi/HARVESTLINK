@@ -1,0 +1,1396 @@
+[
+  {
+    "id": "93",
+    "name": "APMC Ahilyanagar",
+    "district": "Ahilyanagar",
+    "state": "Maharashtra",
+    "apmcCode": "02160100",
+    "msambNameE": "Ahilyanagar",
+    "addressE": "",
+    "addressM": "किसान क्रांती बिल्डींग मार्केट यार्ड अहिल्यानगर.",
+    "pinCode": "414001",
+    "markets": [
+      "Ahilyanagar",
+      "Nepti"
+    ]
+  },
+  {
+    "id": "5",
+    "name": "APMC Karjat",
+    "district": "Ahilyanagar",
+    "state": "Maharashtra",
+    "apmcCode": "02160300",
+    "msambNameE": "Karjat(Nager)",
+    "addressE": "",
+    "addressM": "karjat Dist Ahmednagar",
+    "pinCode": "414402",
+    "markets": [
+      "Karjat(Nager)",
+      "Rashin"
+    ]
+  },
+  {
+    "id": "129",
+    "name": "APMC Rahata",
+    "district": "Ahilyanagar",
+    "state": "Maharashtra",
+    "apmcCode": "02161400",
+    "msambNameE": "Rahata",
+    "addressE": "",
+    "addressM": "मुख्य बाजार आवार साकुरी-राहाता\nता.राहाता जि.अहिल्यानगर",
+    "pinCode": "423107",
+    "markets": [
+      "Rahata",
+      "Loni khurd",
+      "Kolhar bdk"
+    ]
+  },
+  {
+    "id": "1",
+    "name": "APMC Shrirampur",
+    "district": "Ahilyanagar",
+    "state": "Maharashtra",
+    "apmcCode": "02161200",
+    "msambNameE": "Shrirampur",
+    "addressE": "",
+    "addressM": "कृषी उत्पन्न बाजार समिती, श्रीरामपुर, नेवासा रोड श्रीरामपूर जिल्हा अहमदनगर",
+    "pinCode": "413709",
+    "markets": [
+      "Shrirampur",
+      "Belapurgaon",
+      "Taklibhan"
+    ]
+  },
+  {
+    "id": "435",
+    "name": "Shevgaon(Bodhegaon)",
+    "district": "Ahilyanagar",
+    "state": "Maharashtra",
+    "apmcCode": "02161000",
+    "msambNameE": "Shevgaon",
+    "addressE": "",
+    "addressM": "नगर रोड शेवगाव ता.शेवगाव जिल्हा-अहमदनगर.",
+    "pinCode": "414502",
+    "markets": [
+      "Shevgaon"
+    ]
+  },
+  {
+    "id": "135",
+    "name": "Karjat(Rashin)",
+    "district": "Ahilyanagar",
+    "state": "Maharashtra",
+    "apmcCode": "02160300",
+    "msambNameE": "Karjat(Nager)",
+    "addressE": "",
+    "addressM": "karjat Dist Ahmednagar",
+    "pinCode": "414402",
+    "markets": [
+      "Karjat(Nager)",
+      "Rashin"
+    ]
+  },
+  {
+    "id": "6",
+    "name": "APMC Akola",
+    "district": "Akola",
+    "state": "Maharashtra",
+    "apmcCode": "05320100",
+    "msambNameE": "Akola",
+    "addressE": "MEHATA MILL ROAD,",
+    "addressM": "मोहता मिल रोड,अकोला",
+    "pinCode": "444003",
+    "markets": [
+      "Akola",
+      "Borgaon",
+      "Kanshivani",
+      "M.I.D.C., Akola",
+      "Aapatapa",
+      "Cattle Market - Mini By-Pass"
+    ]
+  },
+  {
+    "id": "128",
+    "name": "Akola(Borgaon Manju)",
+    "district": "Akola",
+    "state": "Maharashtra",
+    "apmcCode": "05320100",
+    "msambNameE": "Akola",
+    "addressE": "MEHATA MILL ROAD,",
+    "addressM": "मोहता मिल रोड,अकोला",
+    "pinCode": "444003",
+    "markets": [
+      "Akola",
+      "Borgaon",
+      "Kanshivani",
+      "M.I.D.C., Akola",
+      "Aapatapa",
+      "Cattle Market - Mini By-Pass"
+    ]
+  },
+  {
+    "id": "168",
+    "name": "APMC Chandur Bazar",
+    "district": "Amarawati",
+    "state": "Maharashtra",
+    "apmcCode": "05330500",
+    "msambNameE": "Chandur Bajar",
+    "addressE": "",
+    "addressM": "Madhan Road, Chandur Bazar \nTq. Chandur Bazar Dist. Amravati",
+    "pinCode": "444704",
+    "markets": [
+      "Chandur Bajar",
+      "Karajgaon",
+      "Asegaon"
+    ]
+  },
+  {
+    "id": "143",
+    "name": "APMC Tumsar",
+    "district": "Bhandara",
+    "state": "Maharashtra",
+    "apmcCode": "06361000",
+    "msambNameE": "Tumsar",
+    "addressE": "",
+    "addressM": "जयप्रकाश मार्केट यार्ड, भंडारा रोड तुमसर",
+    "pinCode": "441912",
+    "markets": [
+      "Tumsar"
+    ]
+  },
+  {
+    "id": "8",
+    "name": "APMC Murtizapur",
+    "district": "Akola",
+    "state": "Maharashtra",
+    "apmcCode": "05320900",
+    "msambNameE": "Murtizapur",
+    "addressE": "",
+    "addressM": "behind bus stand, Station Area Murizapur",
+    "pinCode": "444107",
+    "markets": [
+      "Murtizapur",
+      "Mana",
+      "Hadgaon",
+      "Mana"
+    ]
+  },
+  {
+    "id": "580",
+    "name": "Varud(Rajura Bazar)",
+    "district": "Amarawati",
+    "state": "Maharashtra",
+    "apmcCode": "05331200",
+    "msambNameE": "Varud",
+    "addressE": "",
+    "addressM": "AGRICULTURAL PRODUCE MARKET COMMITTEE,WARUD Ta. WARUD\nDIST- AMRAVATI",
+    "pinCode": "444906",
+    "markets": [
+      "Varud",
+      "Rajura Bajar",
+      "Loni",
+      "Rajura"
+    ]
+  },
+  {
+    "id": "144",
+    "name": "APMC  Chimur",
+    "district": "Chandrapur",
+    "state": "Maharashtra",
+    "apmcCode": "06370300",
+    "msambNameE": "Chimur",
+    "addressE": "",
+    "addressM": "APMC CHIMUR TA CHIMUR\nDIST CHANDRAPUR",
+    "pinCode": "442903",
+    "markets": [
+      "Chimur",
+      "Neri",
+      "Bhisi",
+      "Khadsangi",
+      "Kolari"
+    ]
+  },
+  {
+    "id": "126",
+    "name": "APMC Chikali",
+    "district": "Buldhana",
+    "state": "Maharashtra",
+    "apmcCode": "05340100",
+    "msambNameE": "Chikhali",
+    "addressE": "",
+    "addressM": "Old Mehekar Raod,\nJaystamb Chauk\nChikhali Dist-buldana",
+    "pinCode": "443201",
+    "markets": [
+      "Chikhali",
+      "Amdapur",
+      "Undri"
+    ]
+  },
+  {
+    "id": "122",
+    "name": "APMC Deoulgaon Raja",
+    "district": "Buldhana",
+    "state": "Maharashtra",
+    "apmcCode": "05340200",
+    "msambNameE": "Deulgaon Raja",
+    "addressE": "",
+    "addressM": "कृषी उत्पन्न बाजार समिती, देऊळगांवराजा,जि. बुलडाणा",
+    "pinCode": "443204",
+    "markets": [
+      "Deulgaon Raja",
+      "Deulgaon Mahi"
+    ]
+  },
+  {
+    "id": "441",
+    "name": "APMC  Rajura",
+    "district": "Chandrapur",
+    "state": "Maharashtra",
+    "apmcCode": "06370600",
+    "msambNameE": "Rajura",
+    "addressE": "",
+    "addressM": "भवानी माता मंदिराचे बाजुला, गडचांदुर रोड, राजुरा, ता. राजुरा, जि. चंदपुर",
+    "pinCode": "442905",
+    "markets": [
+      "Rajura"
+    ]
+  },
+  {
+    "id": "10",
+    "name": "Chandrapur(Ganjwad)",
+    "district": "Chandrapur",
+    "state": "Maharashtra",
+    "apmcCode": "06370200",
+    "msambNameE": "Chandrapur",
+    "addressE": "RAMNAGAR",
+    "addressM": "Ramnagar Market Yard, Datala Road, Chandrapr Tq-&Distt. Chandrapur 01",
+    "pinCode": "442401",
+    "markets": [
+      "Chandrapur",
+      "Ganjyard",
+      "Kothari",
+      "Chicpalli"
+    ]
+  },
+  {
+    "id": "575",
+    "name": "APMC Nagbhid",
+    "district": "Chandrapur",
+    "state": "Maharashtra",
+    "apmcCode": "06370500",
+    "msambNameE": "Nagbhid",
+    "addressE": "",
+    "addressM": "मु.पो.तह. नागभीड जिल्हा चंद्रपूर",
+    "pinCode": "441205",
+    "markets": [
+      "Nagbhid",
+      "TALODHI (BA)"
+    ]
+  },
+  {
+    "id": "14",
+    "name": "APMC Chattrapati Sambhajinagar",
+    "district": "Chattrapati Sambhajinagar",
+    "state": "Maharashtra",
+    "apmcCode": "04250100",
+    "msambNameE": "Chhatrapati Sambhajinagar",
+    "addressE": "JUNA AUNDHA",
+    "addressM": "Jadhavwadi, Jalgaon Road,\nAurangabad",
+    "pinCode": "431001",
+    "markets": [
+      "Chhatrapati Sambhajinagar",
+      "Pempriraja"
+    ]
+  },
+  {
+    "id": "201",
+    "name": "APMC Gangapur",
+    "district": "Chattrapati Sambhajinagar",
+    "state": "Maharashtra",
+    "apmcCode": "04250200",
+    "msambNameE": "Gangapur",
+    "addressE": "",
+    "addressM": "ता.गंगापूर, जि.औरंगाबाद",
+    "pinCode": "431109",
+    "markets": [
+      "Gangapur",
+      "Turkabad(Kharadi)",
+      "Waluj"
+    ]
+  },
+  {
+    "id": "189",
+    "name": "APMC Murum",
+    "district": "Dharashiv",
+    "state": "Maharashtra",
+    "apmcCode": "04300300",
+    "msambNameE": "Murum",
+    "addressE": "",
+    "addressM": "कृषी उत्पन्न बाजार समिती, मुरुम ता.उमरगा जि.उर-मानाबाद",
+    "pinCode": "413605",
+    "markets": [
+      "Murum",
+      "Lohara",
+      "Yenegur",
+      "Khasagi"
+    ]
+  },
+  {
+    "id": "158",
+    "name": "APMC Umarga",
+    "district": "Dharashiv",
+    "state": "Maharashtra",
+    "apmcCode": "04300700",
+    "msambNameE": "Umarga",
+    "addressE": "MANURKAR COMPLEX, MAIN ROAD",
+    "addressM": "मार्केट यार्ड एकेांडी रोड उमरगा ता.उमरगा जि.धाराशिव",
+    "pinCode": "413606",
+    "markets": [
+      "Umarga"
+    ]
+  },
+  {
+    "id": "305",
+    "name": "APMC Tuljapur",
+    "district": "Dharashiv",
+    "state": "Maharashtra",
+    "apmcCode": "04300600",
+    "msambNameE": "Tuljapur",
+    "addressE": "",
+    "addressM": "कृषी उत्पन्न बाजार समिती, लातूर रोड, तुळजापूर, जि. उस्मानाबाद",
+    "pinCode": "413601",
+    "markets": [
+      "Tuljapur"
+    ]
+  },
+  {
+    "id": "18",
+    "name": "APMC Dhule",
+    "district": "Dhule",
+    "state": "Maharashtra",
+    "apmcCode": "02170100",
+    "msambNameE": "Dhule",
+    "addressE": "PAROLA ROAD",
+    "addressM": "धुळे कृषि उत्पन्न बाजार समिती धुळे पारोळा रोड धुळे",
+    "pinCode": "424001",
+    "markets": [
+      "Dhule",
+      "Shirud",
+      "Lamkani",
+      "Boris"
+    ]
+  },
+  {
+    "id": "20",
+    "name": "Armori(Desaiganj)",
+    "district": "Gadchiroli",
+    "state": "Maharashtra",
+    "apmcCode": "06380100",
+    "msambNameE": "Armori",
+    "addressE": "",
+    "addressM": "कृषि उत्पन्न बाजार समिती आरमोरी  जिल्हा - गडचिरोली",
+    "pinCode": "441208",
+    "markets": [
+      "Armori",
+      "Desaiganj",
+      "Kurkheda",
+      "Korchi",
+      "Waddha"
+    ]
+  },
+  {
+    "id": "21",
+    "name": "APMC Gondiya",
+    "district": "Gondiya",
+    "state": "Maharashtra",
+    "apmcCode": "06360400",
+    "msambNameE": "Gondiya",
+    "addressE": "",
+    "addressM": "मोक्षधाम रोड, सावराटोली गोंदिया ४४१६०१",
+    "pinCode": "441601",
+    "markets": [
+      "Gondiya",
+      "Kati",
+      "Kamathi",
+      "Murdala"
+    ]
+  },
+  {
+    "id": "160",
+    "name": "APMC Armori",
+    "district": "Gadchiroli",
+    "state": "Maharashtra",
+    "apmcCode": "06380100",
+    "msambNameE": "Armori",
+    "addressE": "",
+    "addressM": "कृषि उत्पन्न बाजार समिती आरमोरी  जिल्हा - गडचिरोली",
+    "pinCode": "441208",
+    "markets": [
+      "Armori",
+      "Desaiganj",
+      "Kurkheda",
+      "Korchi",
+      "Waddha"
+    ]
+  },
+  {
+    "id": "22",
+    "name": "APMC Bhusaval",
+    "district": "Jalgaon",
+    "state": "Maharashtra",
+    "apmcCode": "02180200",
+    "msambNameE": "Bhusaval",
+    "addressE": "TIMBER MARKET",
+    "addressM": "टिम्बर मार्केट , भुसावळ",
+    "pinCode": "425201",
+    "markets": [
+      "Bhusaval"
+    ]
+  },
+  {
+    "id": "161",
+    "name": "APMC Goregaon",
+    "district": "Gondiya",
+    "state": "Maharashtra",
+    "apmcCode": "06361200",
+    "msambNameE": "Goregaon",
+    "addressE": "",
+    "addressM": "कृषी उत्पन्न बाजार समिती, गोरेगाव जि. गोंदिया",
+    "pinCode": "441801",
+    "markets": [
+      "Goregaon"
+    ]
+  },
+  {
+    "id": "317",
+    "name": "Kolhapur(Laxmipuri)",
+    "district": "Kolhapur",
+    "state": "Maharashtra",
+    "apmcCode": "03200300",
+    "msambNameE": "Kolhapur",
+    "addressE": "SHRI SHAHU MARKET YARD",
+    "addressM": "श्री शाहू मार्केट यार्ड, कोल्‍हापूर",
+    "pinCode": "416005",
+    "markets": [
+      "Kolhapur",
+      "Malkapur",
+      "Kagal",
+      "Temblaiwadi",
+      "Laxmipuri",
+      "Shahupuri",
+      "Pharshi",
+      "Washi naka",
+      "Udhamnagar",
+      "Subhashnagar"
+    ]
+  },
+  {
+    "id": "57",
+    "name": "APMC Jalgaon",
+    "district": "Jalgaon",
+    "state": "Maharashtra",
+    "apmcCode": "02180700",
+    "msambNameE": "Jalgaon",
+    "addressE": "",
+    "addressM": "कृषि उत्पन्न बाजार समिती, जळगाव अजिंठा रोड, एम.आय.डी.सी.जळगाव",
+    "pinCode": "425003",
+    "markets": [
+      "Jalgaon",
+      "Mhasavad",
+      "Nashirabad",
+      "Kanalada",
+      "Kinod"
+    ]
+  },
+  {
+    "id": "600",
+    "name": "APMC Partur",
+    "district": "Jalna",
+    "state": "Maharashtra",
+    "apmcCode": "04270500",
+    "msambNameE": "Partur",
+    "addressE": "",
+    "addressM": "मु.पो. परतूूर",
+    "pinCode": "431501",
+    "markets": [
+      "Partur",
+      "Satona",
+      "Watur"
+    ]
+  },
+  {
+    "id": "458",
+    "name": "APMC Ghansawangi",
+    "district": "Jalna",
+    "state": "Maharashtra",
+    "apmcCode": "04270700",
+    "msambNameE": "Ghansawangi (kumbhar)",
+    "addressE": "",
+    "addressM": "मु.पो.कुंभारपिंपळगांव ता.घनसावंगी जि.जालना",
+    "pinCode": "431211",
+    "markets": [
+      "Ghansawangi (kumbhar)",
+      "K. pimpalgaon",
+      "Ranjani",
+      "Paradgaon",
+      "Tirthpuri",
+      "R. unchegaon"
+    ]
+  },
+  {
+    "id": "29",
+    "name": "APMC Ahmedpur",
+    "district": "Latur",
+    "state": "Maharashtra",
+    "apmcCode": "04280100",
+    "msambNameE": "Ahmedpur",
+    "addressE": "",
+    "addressM": "NEW MONDHA AHMEDPUR",
+    "pinCode": "413515",
+    "markets": [
+      "Ahmedpur",
+      "Shirur-Tajband",
+      "Kingaon",
+      "Hadolti"
+    ]
+  },
+  {
+    "id": "318",
+    "name": "APMC  Latur",
+    "district": "Latur",
+    "state": "Maharashtra",
+    "apmcCode": "04280500",
+    "msambNameE": "Latur",
+    "addressE": "CHATRAPATI SHIVAJI MARKET YARD",
+    "addressM": "Shivchatrapati Market Yard,Kavha Road Latur",
+    "pinCode": "413512",
+    "markets": [
+      "Latur",
+      "Murud",
+      "Renapur",
+      "Pangaon"
+    ]
+  },
+  {
+    "id": "225",
+    "name": "APMC Chakur",
+    "district": "Latur",
+    "state": "Maharashtra",
+    "apmcCode": "04280800",
+    "msambNameE": "Chakur",
+    "addressE": "",
+    "addressM": "latur nanded raod chakur",
+    "pinCode": "413513",
+    "markets": [
+      "Chakur",
+      "Nalegaon",
+      "Chapoli"
+    ]
+  },
+  {
+    "id": "30",
+    "name": "APMC Mumbai",
+    "district": "Mumbai",
+    "state": "Maharashtra",
+    "apmcCode": "01110100",
+    "msambNameE": "Mumbai",
+    "addressE": "MADHYWARTI BULIDING,",
+    "addressM": "कृषी उत्पन्न बाजार समिती, मुंबई प्रशासकीय इमारत, सेक्टर 18 , वाशी , नवी मुंबई. ४००७०३",
+    "pinCode": "400703",
+    "markets": [
+      "Mumbai",
+      "Onion & potato market",
+      "Spices & condiments",
+      "Vegetable market",
+      "Fruit market",
+      "Food grain market "
+    ]
+  },
+  {
+    "id": "465",
+    "name": "APMC Udgir",
+    "district": "Latur",
+    "state": "Maharashtra",
+    "apmcCode": "04280700",
+    "msambNameE": "Udgir",
+    "addressE": "",
+    "addressM": "ता.उदगीर",
+    "pinCode": "413517",
+    "markets": [
+      "Udgir",
+      "Wadhavna Bud.",
+      "Somnathpur",
+      "Hali"
+    ]
+  },
+  {
+    "id": "76",
+    "name": "APMC Hingna",
+    "district": "Nagpur",
+    "state": "Maharashtra",
+    "apmcCode": "06391100",
+    "msambNameE": "Hingna",
+    "addressE": "",
+    "addressM": "मु. पो. वानाडोंगरी (महाजनवाडी) ता. हिंगणा जि. नागपूर",
+    "pinCode": "441110",
+    "markets": [
+      "Hingna",
+      "Savangi  (Aasola) Hingna"
+    ]
+  },
+  {
+    "id": "49",
+    "name": "APMC Kamthi",
+    "district": "Nagpur",
+    "state": "Maharashtra",
+    "apmcCode": "06391200",
+    "msambNameE": "Kamthi",
+    "addressE": "",
+    "addressM": "shukrawari bajar hocky building  samor kamptee",
+    "pinCode": "441002",
+    "markets": [
+      "Kamthi"
+    ]
+  },
+  {
+    "id": "101",
+    "name": "APMC Kalmeshwar",
+    "district": "Nagpur",
+    "state": "Maharashtra",
+    "apmcCode": "06390200",
+    "msambNameE": "Kalmeshwar",
+    "addressE": "",
+    "addressM": "कृषि उत्पन्न बाजार समिती कळमेश्वर ता.कळमेश्वर जि. नागपूर",
+    "pinCode": "441501",
+    "markets": [
+      "Kalmeshwar",
+      "Bramhni",
+      "Kali  ",
+      "Sankalankendra mohya",
+      "Dhapewada"
+    ]
+  },
+  {
+    "id": "46",
+    "name": "APMC Nagpur",
+    "district": "Nagpur",
+    "state": "Maharashtra",
+    "apmcCode": "06390500",
+    "msambNameE": "Nagpur",
+    "addressE": "PANDIT JAWAHARLAL NEHRU,",
+    "addressM": "PT. JAWAHARLAL NEHRU MARKET YARD KALMANA NAGPUR",
+    "pinCode": "440035",
+    "markets": [
+      "Nagpur",
+      "Butobori",
+      "Hingna",
+      "Kamthi",
+      "Kapus bajar",
+      "M.phule bhaji bajar",
+      "Savangi asola"
+    ]
+  },
+  {
+    "id": "195",
+    "name": "APMC Bhokar",
+    "district": "Nanded",
+    "state": "Maharashtra",
+    "apmcCode": "04290100",
+    "msambNameE": "Bhokar",
+    "addressE": "",
+    "addressM": "नवा मोंढा, भोकर तालुका भोकर जिल्हा नांदेड",
+    "pinCode": "431801",
+    "markets": [
+      "Bhokar",
+      "Kini",
+      "Matul"
+    ]
+  },
+  {
+    "id": "193",
+    "name": "APMC Savner",
+    "district": "Nagpur",
+    "state": "Maharashtra",
+    "apmcCode": "06390800",
+    "msambNameE": "Savner",
+    "addressE": "",
+    "addressM": "मेन राेड सावनेर, ता.सावनेर, जी.नागपूर",
+    "pinCode": "441107",
+    "markets": [
+      "Savner",
+      "Khapa"
+    ]
+  },
+  {
+    "id": "191",
+    "name": "APMC Umared",
+    "district": "Nagpur",
+    "state": "Maharashtra",
+    "apmcCode": "06390900",
+    "msambNameE": "Umred",
+    "addressE": "STATION ROAD",
+    "addressM": "एस. टी. बस स्टॅन्ड समेर उमरेड",
+    "pinCode": "441203",
+    "markets": [
+      "Umred",
+      "Bela",
+      "Sirsi",
+      "Chapa"
+    ]
+  },
+  {
+    "id": "643",
+    "name": "Hadgaon(Tamsa)",
+    "district": "Nanded",
+    "state": "Maharashtra",
+    "apmcCode": "04290400",
+    "msambNameE": "Hadgaon",
+    "addressE": "",
+    "addressM": "दत्तबर्डी रोड हदगाव,ता.हदगाव जि.नांदेड.",
+    "pinCode": "",
+    "markets": [
+      "Hadgaon",
+      "Tamsa",
+      "Nivdha",
+      "Manatha",
+      "Talni",
+      "Ashti"
+    ]
+  },
+  {
+    "id": "56",
+    "name": "APMC Devala",
+    "district": "Nashik",
+    "state": "Maharashtra",
+    "apmcCode": "02191500",
+    "msambNameE": "Devala",
+    "addressE": "",
+    "addressM": "कृषी उत्पन्न बाजार समिती, देवळा",
+    "pinCode": "423102",
+    "markets": [
+      "Devala"
+    ]
+  },
+  {
+    "id": "52",
+    "name": "APMC Malegaon",
+    "district": "Nashik",
+    "state": "Maharashtra",
+    "apmcCode": "02190500",
+    "msambNameE": "Malegaon(Nashik)",
+    "addressE": "CAMP ROAD, POST BOX NO 53",
+    "addressM": "कृषी उत्पन्न बाजार समिती, मालेगांव जि.नासिक \nकॅम्परोड , मालेगांव ता.मालेगांव जि.नासिक",
+    "pinCode": "423203",
+    "markets": [
+      "Malegaon(Nashik)",
+      "Zodge",
+      "Nimgaon",
+      "Jalgaon(ni)"
+    ]
+  },
+  {
+    "id": "351",
+    "name": "APMC Manmad",
+    "district": "Nashik",
+    "state": "Maharashtra",
+    "apmcCode": "02190600",
+    "msambNameE": "Manmad",
+    "addressE": "",
+    "addressM": "चांदवड रोड, मनमाड ता.नांदगाव, जिल्हा - नाशिक",
+    "pinCode": "423104",
+    "markets": [
+      "Manmad"
+    ]
+  },
+  {
+    "id": "53",
+    "name": "APMC Nandgaon",
+    "district": "Nashik",
+    "state": "Maharashtra",
+    "apmcCode": "02190700",
+    "msambNameE": "Nandgaon",
+    "addressE": "",
+    "addressM": "येवला रोड , नांदगांव \nता.नांदगांव जि.नाशिक",
+    "pinCode": "423106",
+    "markets": [
+      "Nandgaon",
+      "Bolthan",
+      "Naidongari"
+    ]
+  },
+  {
+    "id": "354",
+    "name": "APMC Pimpalgaon Baswant",
+    "district": "Nashik",
+    "state": "Maharashtra",
+    "apmcCode": "02191300",
+    "msambNameE": "Pimpalgaon basawant",
+    "addressE": "",
+    "addressM": "जाेपुळराेड,ता.निफाड, जि.नाशिक",
+    "pinCode": "422209",
+    "markets": [
+      "Pimpalgaon basawant",
+      "Saikheda",
+      "Ozar",
+      "Kasbe sukene",
+      "Palkhed",
+      "Aurangpur/Bhendali"
+    ]
+  },
+  {
+    "id": "60",
+    "name": "APMC  VASAI",
+    "district": "Palghar",
+    "state": "Maharashtra",
+    "apmcCode": "01140600",
+    "msambNameE": "Vasai",
+    "addressE": "",
+    "addressM": "को-ऑप.संकूल, दुसरा माळा, भाबोळा नाका, सांडोर, ता.वसई, जि.पालघर.",
+    "pinCode": "401207",
+    "markets": [
+      "Vasai"
+    ]
+  },
+  {
+    "id": "352",
+    "name": "APMC Sinner",
+    "district": "Nashik",
+    "state": "Maharashtra",
+    "apmcCode": "02191000",
+    "msambNameE": "Sinner",
+    "addressE": "BAVI VES MAIN MARKET YARD,",
+    "addressM": "नारायणदेव बाबा मंदिरा समोर, सिन्नर-शिर्डी रोड \nलागत, सिन्नर, ता. सिन्नर, जि. नाशिक",
+    "pinCode": "422103",
+    "markets": [
+      "Sinner",
+      "Vavi",
+      "Nandur Shingote",
+      "Dodi Bud.",
+      "Pandurli",
+      "Naygaon",
+      "Vadangli",
+      "Hivargaon"
+    ]
+  },
+  {
+    "id": "350",
+    "name": "APMC Yeola",
+    "district": "Nashik",
+    "state": "Maharashtra",
+    "apmcCode": "02191100",
+    "msambNameE": "Yeola",
+    "addressE": "",
+    "addressM": "कृषि उत्पन्न बाजार समिती, येवला येवला - मनमाड रोड, येवला ता. येवला जि. नाशिक",
+    "pinCode": "423401",
+    "markets": [
+      "Yeola",
+      "Andarsul",
+      "Patoda"
+    ]
+  },
+  {
+    "id": "499",
+    "name": "APMC Palghar",
+    "district": "Palghar",
+    "state": "Maharashtra",
+    "apmcCode": "01140400",
+    "msambNameE": "Palghar(Bevur)",
+    "addressE": "",
+    "addressM": "AT-Post-Vevoor, Nandore Naka, Tal-Dist-Palghar.",
+    "pinCode": "401404",
+    "markets": [
+      "Palghar(Bevur)"
+    ]
+  },
+  {
+    "id": "576",
+    "name": "APMC Jintur",
+    "district": "Parbhani",
+    "state": "Maharashtra",
+    "apmcCode": "04310500",
+    "msambNameE": "Jintur",
+    "addressE": "",
+    "addressM": "कृषी उत्पन्न बाजार समिती, जिंतूर ता.जिंतुर, जि.परभणी. am_jintur@msamb.com",
+    "pinCode": "431509",
+    "markets": [
+      "Jintur",
+      "Charthana",
+      "Savangi Mahalsa",
+      "Adgaon (Khandagade)",
+      "Waghi (dhanora)"
+    ]
+  },
+  {
+    "id": "500",
+    "name": "APMC Manwat",
+    "district": "Parbhani",
+    "state": "Maharashtra",
+    "apmcCode": "04310700",
+    "msambNameE": "Manwat",
+    "addressE": "",
+    "addressM": "Shri Chatrapati Shivaji Maharaj Market Yaard Manwat.Dist.Parbhani.",
+    "pinCode": "431505",
+    "markets": [
+      "Manwat",
+      "Rampuri Bud.",
+      "Rametakli"
+    ]
+  },
+  {
+    "id": "61",
+    "name": "APMC Palam",
+    "district": "Parbhani",
+    "state": "Maharashtra",
+    "apmcCode": "04311500",
+    "msambNameE": "Palam",
+    "addressE": "",
+    "addressM": "ता.पालम,जि.परभणी",
+    "pinCode": "431720",
+    "markets": [
+      "Palam"
+    ]
+  },
+  {
+    "id": "224",
+    "name": "APMC Indapur",
+    "district": "Pune",
+    "state": "Maharashtra",
+    "apmcCode": "03210400",
+    "msambNameE": "Indapur",
+    "addressE": "MAIN MARKET YARD , PUNE SOLAPU",
+    "addressM": "शिवलिलानगर, अकलुज रोडलगत, इंदापूर, ता. इंदापूर, जि. पुणे",
+    "pinCode": "413106",
+    "markets": [
+      "Indapur",
+      "Bhigwan",
+      "Nimgaon Ketki",
+      "Bavada",
+      "Walchandnagar"
+    ]
+  },
+  {
+    "id": "75",
+    "name": "APMC Pathari",
+    "district": "Parbhani",
+    "state": "Maharashtra",
+    "apmcCode": "04311300",
+    "msambNameE": "Pathari",
+    "addressE": "",
+    "addressM": "कृषी उत्पन्न बाजार समिती, पाथरी, जि.परभणी.",
+    "pinCode": "431506",
+    "markets": [
+      "Pathari",
+      "Hadgaon"
+    ]
+  },
+  {
+    "id": "83",
+    "name": "Khed(Chakan)",
+    "district": "Pune",
+    "state": "Maharashtra",
+    "apmcCode": "03210600",
+    "msambNameE": "Khed",
+    "addressE": "",
+    "addressM": "राजगुरुनगर ता.खेड जि.पुणे",
+    "pinCode": "410505",
+    "markets": [
+      "Khed",
+      "Chakan",
+      "Shelpimpalgaon",
+      "Pait",
+      "Kude",
+      "Wada",
+      "Dehane"
+    ]
+  },
+  {
+    "id": "62",
+    "name": "APMC Pune",
+    "district": "Pune",
+    "state": "Maharashtra",
+    "apmcCode": "03210900",
+    "msambNameE": "Pune",
+    "addressE": "SHRI SHIVAJI MARKET YARD",
+    "addressM": "श्री छत्रपती शिवाजी मार्केट यार्ड, गुलटेकडी, पुणे 37",
+    "pinCode": "411037",
+    "markets": [
+      "Pune",
+      "Khadki",
+      "Pimpri Chinchwad",
+      "Moshi"
+    ]
+  },
+  {
+    "id": "85",
+    "name": "Pune(Moshi)",
+    "district": "Pune",
+    "state": "Maharashtra",
+    "apmcCode": "03210900",
+    "msambNameE": "Pune",
+    "addressE": "SHRI SHIVAJI MARKET YARD",
+    "addressM": "श्री छत्रपती शिवाजी मार्केट यार्ड, गुलटेकडी, पुणे 37",
+    "pinCode": "411037",
+    "markets": [
+      "Pune",
+      "Khadki",
+      "Pimpri Chinchwad",
+      "Moshi"
+    ]
+  },
+  {
+    "id": "394",
+    "name": "APMC Alibagh",
+    "district": "Raigad",
+    "state": "Maharashtra",
+    "apmcCode": "01120100",
+    "msambNameE": "Alibag",
+    "addressE": "THIKARUL NAKA",
+    "addressM": "मु. पो. ता. अलिबाग, जि. रायगड",
+    "pinCode": "402201",
+    "markets": [
+      "Alibag",
+      "Pezari-Ambepur",
+      "Shirwali",
+      "Chondhi",
+      "Bafale"
+    ]
+  },
+  {
+    "id": "120",
+    "name": "Pune(Pimpri)",
+    "district": "Pune",
+    "state": "Maharashtra",
+    "apmcCode": "03210900",
+    "msambNameE": "Pune",
+    "addressE": "SHRI SHIVAJI MARKET YARD",
+    "addressM": "श्री छत्रपती शिवाजी मार्केट यार्ड, गुलटेकडी, पुणे 37",
+    "pinCode": "411037",
+    "markets": [
+      "Pune",
+      "Khadki",
+      "Pimpri Chinchwad",
+      "Moshi"
+    ]
+  },
+  {
+    "id": "278",
+    "name": "APMC Mangaon",
+    "district": "Raigad",
+    "state": "Maharashtra",
+    "apmcCode": "01120500",
+    "msambNameE": "Mangaon(Bhadav)",
+    "addressE": "",
+    "addressM": "मु.पो,ता मानागाव",
+    "pinCode": "402104",
+    "markets": [
+      "Mangaon(Bhadav)",
+      "Nizampur",
+      "Taleshet"
+    ]
+  },
+  {
+    "id": "134",
+    "name": "APMC Murud",
+    "district": "Raigad",
+    "state": "Maharashtra",
+    "apmcCode": "01120600",
+    "msambNameE": "Murud",
+    "addressE": "",
+    "addressM": "मु. पाे. ता. मुरुड, जि. रायगड.",
+    "pinCode": "402401",
+    "markets": [
+      "Murud",
+      "Majgaon",
+      "Mandla",
+      "Khar-amboli"
+    ]
+  },
+  {
+    "id": "236",
+    "name": "APMC Panvel",
+    "district": "Raigad",
+    "state": "Maharashtra",
+    "apmcCode": "01120700",
+    "msambNameE": "Panvel",
+    "addressE": "MARKET YARD, SAHAKAR NAGAR",
+    "addressM": "market yard, sahakar nagar, Panvel.",
+    "pinCode": "410206",
+    "markets": [
+      "Panvel"
+    ]
+  },
+  {
+    "id": "99",
+    "name": "APMC Ratnagiri (Nachane)",
+    "district": "Ratnagiri",
+    "state": "Maharashtra",
+    "apmcCode": "01130100",
+    "msambNameE": "Ratnagiri(Nachane)",
+    "addressE": "NACHANE ROAD, SHANTINAGER NACH",
+    "addressM": "मुख्य बाजार आवार, शांत‍िनगर, नाचणे राेड, रत्नाग‍िरी",
+    "pinCode": "415639",
+    "markets": [
+      "Ratnagiri(Nachane)",
+      "Lanja",
+      "Ratnagiri",
+      "Chipalun"
+    ]
+  },
+  {
+    "id": "105",
+    "name": "APMC Islampur",
+    "district": "Sangli",
+    "state": "Maharashtra",
+    "apmcCode": "03220200",
+    "msambNameE": "Islampur",
+    "addressE": "MARKET YARD",
+    "addressM": "कृषि उत्पन्न बाजार समिती , इस्नामपूर ता. वाळवा जि. सांगली",
+    "pinCode": "415409",
+    "markets": [
+      "Islampur",
+      "Takari",
+      "Shirala"
+    ]
+  },
+  {
+    "id": "401",
+    "name": "APMC Vita",
+    "district": "Sangli",
+    "state": "Maharashtra",
+    "apmcCode": "03220500",
+    "msambNameE": "Vita",
+    "addressE": "",
+    "addressM": "मु.पो.विटा ता.खानापूर जि.सांगली",
+    "pinCode": "415311",
+    "markets": [
+      "Vita"
+    ]
+  },
+  {
+    "id": "107",
+    "name": "Sangli(Phale, Bhajipala Market)",
+    "district": "Sangli",
+    "state": "Maharashtra",
+    "apmcCode": "03220300",
+    "msambNameE": "Sangli",
+    "addressE": "VASANT MARKET YARD",
+    "addressM": "वसंतदादा मार्केट, यार्डड, सांगली",
+    "pinCode": "416416",
+    "markets": [
+      "Sangli",
+      "Miraj",
+      "Jat",
+      "Kavathe Mahankal",
+      "Sangli Cattle Market",
+      "Dhalgaon",
+      "Sangli-phale bhaji",
+      "Madgyal",
+      "Savli"
+    ]
+  },
+  {
+    "id": "108",
+    "name": "APMC Satara",
+    "district": "Satara",
+    "state": "Maharashtra",
+    "apmcCode": "03230800",
+    "msambNameE": "Satara",
+    "addressE": "MARKET YARD",
+    "addressM": "अभयसिह राजे भोसले व्यापारी संकुल, २रा मजला,२१७ रविवार पेठ , मार्केट यार्ड, सातारा",
+    "pinCode": "415001",
+    "markets": [
+      "Satara",
+      "Atit",
+      "Nagthane",
+      "Vaduth",
+      "Gajvdi"
+    ]
+  },
+  {
+    "id": "111",
+    "name": "APMC Vai",
+    "district": "Satara",
+    "state": "Maharashtra",
+    "apmcCode": "03231000",
+    "msambNameE": "Vai",
+    "addressE": "VAI SATARA ROAD, SONGIRWADI",
+    "addressM": "यशवंतनगर वाई",
+    "pinCode": "412803",
+    "markets": [
+      "Vai",
+      "Surur"
+    ]
+  },
+  {
+    "id": "251",
+    "name": "APMC Vaduj",
+    "district": "Satara",
+    "state": "Maharashtra",
+    "apmcCode": "03230900",
+    "msambNameE": "Vaduj",
+    "addressE": "",
+    "addressM": "वडुज ता.खटाव जिल्हा सातारा",
+    "pinCode": "415506",
+    "markets": [
+      "Vaduj",
+      "Pusegaon",
+      "Pusesavli"
+    ]
+  },
+  {
+    "id": "261",
+    "name": "APMC Dudhani",
+    "district": "Solapur",
+    "state": "Maharashtra",
+    "apmcCode": "03241100",
+    "msambNameE": "Dudhani",
+    "addressE": "",
+    "addressM": "श्री शांतलिंगेश्वर मार्केट यार्ड दुधनी ता. अक्कलकोट जि. सोलापुर",
+    "pinCode": "413220",
+    "markets": [
+      "Dudhani",
+      "Nagansur"
+    ]
+  },
+  {
+    "id": "355",
+    "name": "APMC Murbad",
+    "district": "Thane",
+    "state": "Maharashtra",
+    "apmcCode": "01140300",
+    "msambNameE": "Murbad",
+    "addressE": "",
+    "addressM": "मुरबाड सरकारी दवाखान्या समोर शेळकेपाडा मुरबाड ता मुरबाड जि ठाणे",
+    "pinCode": "421401",
+    "markets": [
+      "Murbad"
+    ]
+  },
+  {
+    "id": "113",
+    "name": "APMC Mangal Wedha",
+    "district": "Solapur",
+    "state": "Maharashtra",
+    "apmcCode": "03240600",
+    "msambNameE": "Mangalwedha",
+    "addressE": "MANGALWEDA PANDHARPUR ROAD, MA",
+    "addressM": "कृषी उत्पन्न बाजार समिती, मंगळवेढा पंढरपूर रोड मंगळवेढा जिल्हा सोलापूर",
+    "pinCode": "413305",
+    "markets": [
+      "Mangalwedha",
+      "Nandeshwar",
+      "Laxmidhivadi"
+    ]
+  },
+  {
+    "id": "564",
+    "name": "APMC Karmala",
+    "district": "Solapur",
+    "state": "Maharashtra",
+    "apmcCode": "03240400",
+    "msambNameE": "Karmala",
+    "addressE": "INDIRA GANDHI MARKET YARD",
+    "addressM": "पत्ता.देशभक्त नामदेवरावजी जगताप मार्केट यार्ड, मुख्य बाजार आवार,करमाळा ता.करमाळा जि.सोलापूर",
+    "pinCode": "413203",
+    "markets": [
+      "Karmala",
+      "Jeur",
+      "Jinti"
+    ]
+  },
+  {
+    "id": "127",
+    "name": "APMC Manora",
+    "district": "Washim",
+    "state": "Maharashtra",
+    "apmcCode": "05320800",
+    "msambNameE": "Manora",
+    "addressE": "",
+    "addressM": "कृषि उत्पन्न बाजार समिती मानोरा जि.वाशिम",
+    "pinCode": "444404",
+    "markets": [
+      "Manora"
+    ]
+  },
+  {
+    "id": "730",
+    "name": "APMC Ashti",
+    "district": "Wardha",
+    "state": "Maharashtra",
+    "apmcCode": "06400200",
+    "msambNameE": "Ashti (Wardha)",
+    "addressE": "",
+    "addressM": "पोलीस स्टेशन जवळ\nमु.पो.ता.आष्टी",
+    "pinCode": "442202",
+    "markets": [
+      "Ashti (Wardha)",
+      "Karanja",
+      "Talegaon",
+      "Sahur"
+    ]
+  },
+  {
+    "id": "574",
+    "name": "APMC Risod",
+    "district": "Washim",
+    "state": "Maharashtra",
+    "apmcCode": "05321100",
+    "msambNameE": "Risod",
+    "addressE": "",
+    "addressM": "CIVIL LINE\nRISOD",
+    "pinCode": "444506",
+    "markets": [
+      "Risod",
+      "Loni Bud.",
+      "Mangulzanak",
+      "Kenvad"
+    ]
+  },
+  {
+    "id": "270",
+    "name": "Krushna Krishi Bazar, Washim",
+    "district": "Washim",
+    "state": "Maharashtra",
+    "apmcCode": "05321300",
+    "msambNameE": "Washim",
+    "addressE": "NEAR HINGOLI NAKA, HINGOLI ROA",
+    "addressM": "कृ.उ.बा.स.वाशिम हिंगोली नाका वाशीम ता.जि.वाशीम",
+    "pinCode": "444505",
+    "markets": [
+      "Washim",
+      "ANSING SUBYARD",
+      "RAJGAON SUBYARD"
+    ]
+  },
+  {
+    "id": "119",
+    "name": "APMC Ralegaon",
+    "district": "Yavatmal",
+    "state": "Maharashtra",
+    "apmcCode": "05351000",
+    "msambNameE": "Ralegaon",
+    "addressE": "",
+    "addressM": "कृषी उत्पन्न बाजार समिती, राळेगांव ता. राळेगांव जिल्हा यवतमाळ",
+    "pinCode": "445402",
+    "markets": [
+      "Ralegaon",
+      "Wadhona bajar"
+    ]
+  },
+  {
+    "id": "117",
+    "name": "APMC Yavatmal",
+    "district": "Yavatmal",
+    "state": "Maharashtra",
+    "apmcCode": "05351300",
+    "msambNameE": "Yeotmal",
+    "addressE": "",
+    "addressM": "कृषी उत्पन्न बाजार समिती,धांमणगांव रोङ,यवतमाळ",
+    "pinCode": "445001",
+    "markets": [
+      "Yeotmal",
+      "Aola bazar ",
+      "Tmc yard"
+    ]
+  }
+]

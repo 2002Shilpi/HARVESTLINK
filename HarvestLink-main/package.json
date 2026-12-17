@@ -1,0 +1,46 @@
+{
+  "name": "kisanconnect",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "node server/index.js",
+    "dev:full": "concurrently -k -n \"API,VITE\" -c \"cyan,green\" \"node server/index.js\" \"vite\"",
+    "db:seed": "node server/db/seed.js",
+    "db:seed:sample-prices": "node server/db/seed-sample-prices.js",
+    "db:sync:mandi-prices": "node server/db/sync-mandi-prices.js",
+    "db:migrate:mandi-price-grade": "node server/db/migrate-mandi-price-grades.js",
+    "db:migrate:phase2-market-intelligence": "node server/db/migrate-phase2-market-intelligence.js",
+    "db:import:agmarknet-csv": "node server/db/import-agmarknet-csv.js",
+    "db:update:market-coordinates": "node server/db/update-market-coordinates.js",
+    "db:report:market-coordinates": "node server/db/report-market-coordinate-status.js",
+    "test:mvp": "node --test test/phase1-verification.test.js",
+    "test:phase1": "node --test test/phase1-verification.test.js",
+    "test:phase2": "node --test test/phase2-market-intelligence.test.js",
+    "test": "node --test test/phase1-verification.test.js test/phase2-market-intelligence.test.js",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "concurrently": "^9.1.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^5.0.1",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.3"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.19",
+    "pg-mem": "^3.0.14",
+    "postcss": "^8.4.39",
+    "supertest": "^7.3.2",
+    "tailwindcss": "^3.4.4",
+    "vite": "^5.3.4"
+  }
+}
