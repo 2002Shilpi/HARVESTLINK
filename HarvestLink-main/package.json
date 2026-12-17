@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "dev:server": "node server/index.js",
+    "dev:ml": "ml-service\\.venv\\Scripts\\python.exe -m uvicorn app:app --app-dir ml-service --port 8000",
     "dev:full": "concurrently -k -n \"API,VITE\" -c \"cyan,green\" \"node server/index.js\" \"vite\"",
+    "dev:all": "concurrently -k -n \"ML,API,VITE\" -c \"magenta,cyan,green\" \"npm run dev:ml\" \"node server/index.js\" \"vite\"",
+    "test:ml": "ml-service\\.venv\\Scripts\\python.exe -m unittest discover -s ml-service/tests",
     "db:seed": "node server/db/seed.js",
     "db:seed:sample-prices": "node server/db/seed-sample-prices.js",
     "db:sync:mandi-prices": "node server/db/sync-mandi-prices.js",

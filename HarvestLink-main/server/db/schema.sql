@@ -171,12 +171,34 @@ CREATE TABLE IF NOT EXISTS deliveries (
   order_id BIGINT NOT NULL UNIQUE REFERENCES orders(id) ON DELETE CASCADE,
   assigned_by BIGINT REFERENCES users(id),
   vehicle_capacity NUMERIC NOT NULL CHECK (vehicle_capacity > 0),
+  vehicle_number TEXT,
+  driver_name TEXT,
+  driver_phone TEXT,
+  current_lat DOUBLE PRECISION CHECK (current_lat IS NULL OR current_lat BETWEEN -90 AND 90),
+  current_lng DOUBLE PRECISION CHECK (current_lng IS NULL OR current_lng BETWEEN -180 AND 180),
+  speed_kmph NUMERIC CHECK (speed_kmph IS NULL OR speed_kmph >= 0),
+  heading_deg NUMERIC CHECK (heading_deg IS NULL OR (heading_deg >= 0 AND heading_deg <= 360)),
+  telemetry_source TEXT NOT NULL DEFAULT 'manual' CHECK (telemetry_source IN ('manual', 'gps_browser', 'gps_webhook', 'gps_hardware')),
+  last_ping_at TIMESTAMPTZ,
   route_distance_km NUMERIC,
   estimated_cost NUMERIC,
   estimated_minutes INTEGER,
   status TEXT NOT NULL DEFAULT 'assigned' CHECK (status IN ('assigned', 'picked_up', 'in_transit', 'delivered', 'failed')),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS delivery_gps_pings (
+  id BIGSERIAL PRIMARY KEY,
+  delivery_id BIGINT NOT NULL REFERENCES deliveries(id) ON DELETE CASCADE,
+  order_id BIGINT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+  lat DOUBLE PRECISION NOT NULL CHECK (lat BETWEEN -90 AND 90),
+  lng DOUBLE PRECISION NOT NULL CHECK (lng BETWEEN -180 AND 180),
+  speed_kmph NUMERIC CHECK (speed_kmph IS NULL OR speed_kmph >= 0),
+  heading_deg NUMERIC CHECK (heading_deg IS NULL OR (heading_deg >= 0 AND heading_deg <= 360)),
+  source TEXT NOT NULL DEFAULT 'gps_browser' CHECK (source IN ('manual', 'gps_browser', 'gps_webhook', 'gps_hardware')),
+  recorded_by BIGINT REFERENCES users(id),
+  recorded_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE IF NOT EXISTS storage_facilities (
@@ -281,3 +303,15 @@ CREATE INDEX IF NOT EXISTS idx_orders_buyer ON orders(buyer_id, status);
 CREATE INDEX IF NOT EXISTS idx_orders_farmer ON orders(farmer_id, status);
 CREATE INDEX IF NOT EXISTS idx_disputes_order ON order_disputes(order_id, status);
 CREATE INDEX IF NOT EXISTS idx_storage_state_district ON storage_facilities(state, district);
+
+ALTER TABLE deliveries ADD COLUMN IF NOT EXISTS vehicle_number TEXT;
+ALTER TABLE deliveries ADD COLUMN IF NOT EXISTS driver_name TEXT;
+ALTER TABLE deliveries ADD COLUMN IF NOT EXISTS driver_phone TEXT;
+ALTER TABLE deliveries ADD COLUMN IF NOT EXISTS current_lat DOUBLE PRECISION;
+ALTER TABLE deliveries ADD COLUMN IF NOT EXISTS current_lng DOUBLE PRECISION;
+ALTER TABLE deliveries ADD COLUMN IF NOT EXISTS speed_kmph NUMERIC;
+ALTER TABLE deliveries ADD COLUMN IF NOT EXISTS heading_deg NUMERIC;
+ALTER TABLE deliveries ADD COLUMN IF NOT EXISTS telemetry_source TEXT NOT NULL DEFAULT 'manual';
+ALTER TABLE deliveries ADD COLUMN IF NOT EXISTS last_ping_at TIMESTAMPTZ;
+
+CREATE INDEX IF NOT EXISTS idx_delivery_gps_order_time ON delivery_gps_pings(order_id, recorded_at DESC);

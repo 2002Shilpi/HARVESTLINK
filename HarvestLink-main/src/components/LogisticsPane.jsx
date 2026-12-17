@@ -1,19 +1,172 @@
-import { useMemo, useCallback } from 'react';
+import { useMemo, useCallback, useState, useEffect } from 'react';
 import RouteMap from './RouteMap';
 import { useAppContext } from '../context/AppContext';
-
-const FLEET = [
-  { id:'TN04-7821', status:'available', label:'En route',  cls:'border-[#0D7A51]/25 bg-[#E6F4EF] text-[#0D7A51]' },
-  { id:'MH12-4456', status:'idle',      label:'Available', cls:'border-gray-200 bg-gray-50 text-gray-600'        },
-  { id:'GJ05-8823', status:'offline',   label:'Offline',   cls:'border-gray-200 bg-gray-400 text-gray-400'        },
-];
+import { useAuth } from '../context/AuthContext';
 
 const MAX_CAPACITY = 2000;
 
-export default function LogisticsPane() {
-  const { routeBadge, isSolving, runSolver, routePlan } = useAppContext();
+const STATUS_BADGE = {
+  in_transit: { label: 'In Transit', cls: 'border-orange-200 bg-orange-50 text-orange-700' },
+  picked_up:  { label: 'Picked Up',  cls: 'border-blue-200 bg-blue-50 text-blue-700' },
+  assigned:   { label: 'Assigned',   cls: 'border-purple-200 bg-purple-50 text-purple-700' },
+  delivered:  { label: 'Delivered',  cls: 'border-[#0D7A51]/25 bg-[#E6F4EF] text-[#0D7A51]' },
+  pending:    { label: 'Pending',    cls: 'border-slate-200 bg-slate-50 text-slate-600' },
+  failed:     { label: 'Failed',     cls: 'border-red-200 bg-red-50 text-red-700' },
+};
 
-  const planned = routePlan?.planned ?? [];
+function formatPingAge(iso) {
+  if (!iso) return 'No GPS ping';
+  const diffMins = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60_000));
+  if (diffMins < 1) return 'Just now';
+  if (diffMins < 60) return `${diffMins}m ago`;
+  const hrs = Math.floor(diffMins / 60);
+  return `${hrs}h ${diffMins % 60}m ago`;
+}
+
+export default function LogisticsPane() {
+  const { user } = useAuth();
+  const {
+    routeBadge,
+    isSolving,
+    runSolver,
+    routePlan,
+    fleetTelemetry,
+    postVehicleLocation,
+    assignDeliveryVehicle,
+    addToast,
+  } = useAppContext();
+
+  const [selectedOrderId, setSelectedOrderId] = useState('');
+  const [vehicleNumber, setVehicleNumber] = useState('');
+  const [driverName, setDriverName] = useState('');
+  const [driverPhone, setDriverPhone] = useState('');
+  const [gpsLat, setGpsLat] = useState('');
+  const [gpsLng, setGpsLng] = useState('');
+  const [gpsSpeed, setGpsSpeed] = useState('');
+  const [isSendingGps, setIsSendingGps] = useState(false);
+
+  useEffect(() => {
+    if (!fleetTelemetry?.length) return;
+    const current = fleetTelemetry.find((f) => String(f.orderId) === String(selectedOrderId))
+      || fleetTelemetry.find((f) => f.deliveryStatus === 'in_transit')
+      || fleetTelemetry[0];
+    if (current && String(current.orderId) !== String(selectedOrderId)) {
+      setSelectedOrderId(String(current.orderId));
+      setVehicleNumber(current.vehicleNumber || '');
+      setDriverName(current.driverName || '');
+      setDriverPhone(current.driverPhone || '');
+      setGpsLat(current.currentLat !== null && current.currentLat !== undefined ? String(current.currentLat) : '');
+      setGpsLng(current.currentLng !== null && current.currentLng !== undefined ? String(current.currentLng) : '');
+      setGpsSpeed(current.speedKmph !== null && current.speedKmph !== undefined ? String(current.speedKmph) : '0');
+    }
+  }, [fleetTelemetry, selectedOrderId]);
+
+  const handleSelectOrder = (orderId) => {
+    setSelectedOrderId(String(orderId));
+    const item = fleetTelemetry.find((f) => String(f.orderId) === String(orderId));
+    if (!item) return;
+    setVehicleNumber(item.vehicleNumber || '');
+    setDriverName(item.driverName || '');
+    setDriverPhone(item.driverPhone || '');
+    setGpsLat(item.currentLat !== null && item.currentLat !== undefined ? String(item.currentLat) : '');
+    setGpsLng(item.currentLng !== null && item.currentLng !== undefined ? String(item.currentLng) : '');
+    setGpsSpeed(item.speedKmph !== null && item.speedKmph !== undefined ? String(item.speedKmph) : '0');
+  };
+
+  const handleAssignVehicle = async (e) => {
+    e.preventDefault();
+    if (!selectedOrderId) return;
+    setIsSendingGps(true);
+    try {
+      await assignDeliveryVehicle(selectedOrderId, { vehicleNumber, driverName, driverPhone });
+    } catch (err) {
+      addToast(`⚠️ ${err.message}`, 'error');
+    } finally {
+      setIsSendingGps(false);
+    }
+  };
+
+  const handleManualPing = async (e) => {
+    e.preventDefault();
+    if (!selectedOrderId) return;
+    setIsSendingGps(true);
+    try {
+      await postVehicleLocation(selectedOrderId, {
+        lat: Number(gpsLat),
+        lng: Number(gpsLng),
+        speedKmph: gpsSpeed !== '' ? Number(gpsSpeed) : null,
+        source: 'manual',
+        vehicleNumber: vehicleNumber || undefined,
+        driverName: driverName || undefined,
+      });
+    } catch (err) {
+      addToast(`⚠️ ${err.message}`, 'error');
+    } finally {
+      setIsSendingGps(false);
+    }
+  };
+
+  const handleDeviceGpsPing = () => {
+    if (!selectedOrderId) return;
+    if (typeof navigator === 'undefined' || !navigator.geolocation) {
+      addToast('⚠️ Device Geolocation API is unavailable in this browser.', 'error');
+      return;
+    }
+    setIsSendingGps(true);
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        try {
+          const lat = Number(pos.coords.latitude.toFixed(6));
+          const lng = Number(pos.coords.longitude.toFixed(6));
+          const speedKmph = pos.coords.speed !== null && Number.isFinite(pos.coords.speed)
+            ? Number((pos.coords.speed * 3.6).toFixed(1))
+            : (gpsSpeed !== '' ? Number(gpsSpeed) : 0);
+          setGpsLat(String(lat));
+          setGpsLng(String(lng));
+          setGpsSpeed(String(speedKmph));
+          await postVehicleLocation(selectedOrderId, {
+            lat,
+            lng,
+            speedKmph,
+            headingDeg: pos.coords.heading !== null && Number.isFinite(pos.coords.heading) ? pos.coords.heading : undefined,
+            source: 'gps_browser',
+            vehicleNumber: vehicleNumber || undefined,
+            driverName: driverName || undefined,
+          });
+        } catch (err) {
+          addToast(`⚠️ ${err.message}`, 'error');
+        } finally {
+          setIsSendingGps(false);
+        }
+      },
+      (err) => {
+        setIsSendingGps(false);
+        addToast(`⚠️ GPS permission failed: ${err.message}`, 'error');
+      },
+      { enableHighAccuracy: true, timeout: 10_000 }
+    );
+  };
+
+  const planned = useMemo(() => {
+    if (routePlan?.planned?.length > 0) return routePlan.planned;
+    const active = (fleetTelemetry || []).filter((f) => f.deliveryStatus !== 'delivered');
+    const source = active.length ? active : (fleetTelemetry || []);
+    return source
+      .filter((f) => f.routeDistanceKm !== null && f.routeDistanceKm !== undefined)
+      .map((f) => ({
+        orderId: f.orderId,
+        quantity: Number(f.quantity || 0),
+        estimatedRoadKm: Number(f.routeDistanceKm || 0),
+        estimatedMinutes: Number(f.estimatedMinutes || 0),
+      }));
+  }, [routePlan, fleetTelemetry]);
+
+  const selectedVehicle = useMemo(
+    () => (fleetTelemetry || []).find((f) => String(f.orderId) === String(selectedOrderId)) || null,
+    [fleetTelemetry, selectedOrderId]
+  );
+
+  const effectiveBadge = routePlan?.planned?.length > 0 || planned.length > 0 ? (isSolving ? 'solving' : 'optimized') : routeBadge;
   const { totalKg, loadPct, isOverCapacity } = useMemo(() => {
     const total = planned.reduce((sum, item) => sum + Number(item.quantity || 0), 0);
     const largestOrder = planned.reduce((largest, item) => Math.max(largest, Number(item.quantity || 0)), 0);
@@ -70,8 +223,8 @@ export default function LogisticsPane() {
             <p className="text-xs text-slate-500 mt-0.5">OSRM driving-route estimator · capacity &amp; fleet overview</p>
           </div>
         </div>
-        <span id="route-badge" className={`text-[0.68rem] font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${badgeStyles[routeBadge] || badgeStyles.idle}`}>
-          {badgeLabel[routeBadge] || 'Idle'}
+        <span id="route-badge" className={`text-[0.68rem] font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${badgeStyles[effectiveBadge] || badgeStyles.idle}`}>
+          {badgeLabel[effectiveBadge] || 'Idle'}
         </span>
       </div>
 
@@ -187,25 +340,223 @@ export default function LogisticsPane() {
             )}
           </button>
 
-          {/* Fleet & Method Notes */}
+          {/* Live Vehicle GPS Feed */}
           <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 p-3 text-xs text-amber-900 leading-relaxed">
-            Distances &amp; durations come from the configured OSRM driving router; sequence uses a nearest-next-farm heuristic.
+            Route distances and travel times come from OSRM road routing; vehicle positions reflect verified dispatch and GPS updates.
           </div>
 
-          <div className="flex flex-col gap-1.5">
-            <p className="text-[0.68rem] font-semibold text-slate-500 uppercase tracking-wider">Fleet status (illustrative placeholders)</p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              {FLEET.map(f => (
-                <div key={f.id} className={`flex items-center gap-2 border rounded-xl px-3 py-2 text-xs font-medium ${f.cls}`}>
-                  <span>🚚</span>
-                  <div className="min-w-0">
-                    <p className="font-mono font-bold truncate">{f.id}</p>
-                    <p className="text-[0.65rem] opacity-85">{f.label}</p>
-                  </div>
-                </div>
-              ))}
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between">
+              <p className="text-[0.68rem] font-semibold text-slate-500 uppercase tracking-wider">
+                Live Vehicle GPS Feed ({fleetTelemetry?.length || 0} active orders)
+              </p>
+              <span className="text-[0.65rem] font-semibold text-[#0D7A51]">Auto-polls every 12s</span>
             </div>
+
+            {!fleetTelemetry?.length ? (
+              <p className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs text-slate-500">
+                No confirmed orders awaiting dispatch telemetry yet.
+              </p>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {fleetTelemetry.map((v) => {
+                  const badge = STATUS_BADGE[v.deliveryStatus] || STATUS_BADGE.pending;
+                  const isSelected = String(v.orderId) === String(selectedOrderId);
+                  return (
+                    <button
+                      type="button"
+                      key={v.orderId}
+                      onClick={() => handleSelectOrder(v.orderId)}
+                      className={`text-left border rounded-xl p-3 text-xs transition-all ${
+                        isSelected ? 'ring-2 ring-purple-500 border-purple-300 bg-purple-50/40' : 'border-slate-200 bg-white hover:border-slate-300'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono font-extrabold text-slate-900">
+                          🚚 {v.vehicleNumber || `Order #${v.orderId}`}
+                        </span>
+                        <span className={`px-2 py-0.5 rounded-full border text-[10px] font-bold ${badge.cls}`}>
+                          {badge.label}
+                        </span>
+                      </div>
+                      <p className="mt-1 font-semibold text-slate-700 truncate">
+                        Order #{v.orderId} · {v.crop} ({v.quantity} kg)
+                      </p>
+                      <p className="text-[11px] text-slate-500 truncate">
+                        {v.driverName ? `${v.driverName}${v.driverPhone ? ` · ${v.driverPhone}` : ''}` : `${v.farmerName} → ${v.buyerName}`}
+                      </p>
+                      <div className="mt-1.5 flex flex-wrap items-center justify-between gap-1 text-[10px] font-mono text-slate-600 tabular-nums">
+                        <span>
+                          {v.currentLat !== null && v.currentLat !== undefined
+                            ? `${Number(v.currentLat).toFixed(4)}, ${Number(v.currentLng).toFixed(4)}`
+                            : 'Awaiting first ping'}
+                        </span>
+                        <span className="font-semibold text-slate-700">
+                          {v.speedKmph !== null && v.speedKmph !== undefined ? `${Number(v.speedKmph).toFixed(0)} km/h` : ''}
+                          {v.remainingKm !== null && v.remainingKm !== undefined ? ` · ${v.remainingKm} km left` : ''}
+                        </span>
+                      </div>
+                      <div className="mt-1 flex items-center justify-between text-[10px] text-slate-400">
+                        <span>Source: {v.telemetrySource || 'manual'}</span>
+                        <span>{formatPingAge(v.lastPingAt)}</span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
+
+          {user?.role === 'logistics' && fleetTelemetry?.length > 0 && (
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5 flex flex-col gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs font-extrabold text-slate-900">Dispatch &amp; Driver GPS Broadcast</p>
+                <select
+                  value={selectedOrderId}
+                  onChange={(e) => handleSelectOrder(e.target.value)}
+                  className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-800"
+                >
+                  {fleetTelemetry.map((v) => (
+                    <option key={v.orderId} value={v.orderId}>
+                      Order #{v.orderId} · {v.crop} ({v.vehicleNumber || 'Unassigned'})
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <form onSubmit={handleAssignVehicle} className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <input
+                  type="text"
+                  required
+                  value={vehicleNumber}
+                  onChange={(e) => setVehicleNumber(e.target.value.toUpperCase())}
+                  placeholder="Vehicle (MH12-8924)"
+                  className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-mono"
+                />
+                <input
+                  type="text"
+                  value={driverName}
+                  onChange={(e) => setDriverName(e.target.value)}
+                  placeholder="Driver name"
+                  className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs"
+                />
+                <button
+                  type="submit"
+                  disabled={isSendingGps}
+                  className="rounded-lg border border-purple-200 bg-purple-600 hover:bg-purple-700 px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50"
+                >
+                  Assign Vehicle
+                </button>
+              </form>
+
+              <form onSubmit={handleManualPing} className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-200/80">
+                <input
+                  type="number"
+                  step="any"
+                  required
+                  value={gpsLat}
+                  onChange={(e) => setGpsLat(e.target.value)}
+                  placeholder="Lat (18.6380)"
+                  className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-mono"
+                />
+                <input
+                  type="number"
+                  step="any"
+                  required
+                  value={gpsLng}
+                  onChange={(e) => setGpsLng(e.target.value)}
+                  placeholder="Lng (73.8540)"
+                  className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-mono"
+                />
+                <input
+                  type="number"
+                  step="any"
+                  min="0"
+                  value={gpsSpeed}
+                  onChange={(e) => setGpsSpeed(e.target.value)}
+                  placeholder="Speed km/h"
+                  className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-mono"
+                />
+                <button
+                  type="submit"
+                  disabled={isSendingGps}
+                  className="rounded-lg bg-slate-800 hover:bg-slate-900 px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50"
+                >
+                  Post GPS Ping
+                </button>
+              </form>
+
+              <button
+                type="button"
+                disabled={isSendingGps}
+                onClick={handleDeviceGpsPing}
+                className="w-full rounded-xl border border-[#0D7A51]/25 bg-[#E6F4EF] hover:bg-[#d5efe5] py-2 text-xs font-bold text-[#0D7A51] transition-colors disabled:opacity-50"
+              >
+                📡 Broadcast Live Device GPS (Browser Geolocation)
+              </button>
+
+              {selectedVehicle && (selectedVehicle.farmerLat || selectedVehicle.buyerLat || selectedVehicle.recentPings?.length > 0) && (
+                <div className="pt-2 border-t border-slate-200/80 flex flex-col gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                    <span className="font-semibold text-slate-500">Load route coordinates into inputs:</span>
+                    {selectedVehicle.farmerLat !== null && selectedVehicle.farmerLat !== undefined && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setGpsLat(String(selectedVehicle.farmerLat));
+                          setGpsLng(String(selectedVehicle.farmerLng));
+                          setGpsSpeed('18');
+                        }}
+                        className="rounded-md border border-slate-200 bg-white hover:bg-slate-100 px-2 py-0.5 font-semibold text-slate-700"
+                      >
+                        Pickup ({selectedVehicle.farmerName?.split(' ')[0] || 'Origin'})
+                      </button>
+                    )}
+                    {selectedVehicle.farmerLat !== null && selectedVehicle.buyerLat !== null && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setGpsLat(((Number(selectedVehicle.farmerLat) + Number(selectedVehicle.buyerLat)) / 2).toFixed(4));
+                          setGpsLng(((Number(selectedVehicle.farmerLng) + Number(selectedVehicle.buyerLng)) / 2).toFixed(4));
+                          setGpsSpeed('46');
+                        }}
+                        className="rounded-md border border-slate-200 bg-white hover:bg-slate-100 px-2 py-0.5 font-semibold text-slate-700"
+                      >
+                        Mid-Route
+                      </button>
+                    )}
+                    {selectedVehicle.buyerLat !== null && selectedVehicle.buyerLat !== undefined && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setGpsLat(String(selectedVehicle.buyerLat));
+                          setGpsLng(String(selectedVehicle.buyerLng));
+                          setGpsSpeed('0');
+                        }}
+                        className="rounded-md border border-slate-200 bg-white hover:bg-slate-100 px-2 py-0.5 font-semibold text-slate-700"
+                      >
+                        Drop ({selectedVehicle.buyerName?.split(' ')[0] || 'Dest'})
+                      </button>
+                    )}
+                  </div>
+
+                  {selectedVehicle.recentPings?.length > 0 && (
+                    <div className="rounded-lg bg-white border border-slate-200/80 p-2 text-[10px] font-mono text-slate-600 max-h-24 overflow-y-auto space-y-1">
+                      <p className="font-sans font-bold text-slate-500 uppercase tracking-wider text-[9px]">
+                        Recent GPS Breadcrumbs ({selectedVehicle.recentPings.length})
+                      </p>
+                      {selectedVehicle.recentPings.slice(0, 5).map((p, idx) => (
+                        <div key={`${p.recordedAt}-${idx}`} className="flex items-center justify-between gap-2 tabular-nums">
+                          <span>{Number(p.lat).toFixed(4)}, {Number(p.lng).toFixed(4)}</span>
+                          <span>{p.speedKmph !== null && p.speedKmph !== undefined ? `${Number(p.speedKmph).toFixed(0)} km/h` : '—'} · {p.source}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
 

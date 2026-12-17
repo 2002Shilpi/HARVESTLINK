@@ -4,6 +4,7 @@ import { distanceKm, validCoordinate } from '../lib/geo.js';
 import { formatDateOnly } from '../lib/date.js';
 import { getDrivingRoute } from '../services/road-routing.js';
 import { loadOfficialArrivalReports } from '../services/market-arrivals.js';
+import { requestMlSeriesForecast } from '../services/ml-forecast.js';
 
 const router = Router();
 
@@ -334,7 +335,8 @@ router.get('/trends', async (req, res, next) => {
     const sampleFilter = officialRows.length ? 'AND mp.is_sample = FALSE' : '';
     const { rows } = await pool.query(
       `SELECT mp.crop, m.name AS market, mp.recorded_on AS date,
-              mp.modal_price AS "modalPrice", mp.source, mp.is_sample AS "isSample"
+              mp.modal_price AS "modalPrice", mp.arrival_tonnes AS "arrivalTonnes",
+              mp.source, mp.is_sample AS "isSample"
        FROM mandi_prices mp
        JOIN markets m ON m.id = mp.market_id
        WHERE LOWER(mp.crop) = LOWER($1)
@@ -347,12 +349,21 @@ router.get('/trends', async (req, res, next) => {
     const byDate = new Map();
     for (const row of observations) {
       const date = row.date;
-      const group = byDate.get(date) ?? { total: 0, count: 0 };
+      const group = byDate.get(date) ?? { total: 0, count: 0, arrivalTotal: 0, arrivalCount: 0 };
       group.total += Number(row.modalPrice);
       group.count += 1;
+      if (row.arrivalTonnes !== null && row.arrivalTonnes !== undefined) {
+        group.arrivalTotal += Number(row.arrivalTonnes);
+        group.arrivalCount += 1;
+      }
       byDate.set(date, group);
     }
-    const values = [...byDate.values()].map((group) => group.total / group.count);
+    const dailySeries = [...byDate.entries()].map(([date, group]) => ({
+      date,
+      modalPrice: group.total / group.count,
+      arrivalTonnes: group.arrivalCount > 0 ? group.arrivalTotal : null,
+    }));
+    const values = dailySeries.map((item) => item.modalPrice);
     const mean = values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
     const variance = mean === null ? null : values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / values.length;
     const standardDeviation = variance === null ? null : Math.sqrt(variance);
@@ -385,12 +396,16 @@ router.get('/trends', async (req, res, next) => {
         warning: 'Exploratory one-step projection using stored history; the residual range is not a calibrated prediction interval.',
       };
     }
+    const mlForecast = !isSample
+      ? await requestMlSeriesForecast({ crop, observations: dailySeries, horizon: 4 })
+      : null;
     res.json({
       crop,
       observations,
       trendPercent: trendPercent === null ? null : Number(trendPercent.toFixed(2)),
       forecast,
       trendProjection,
+      mlForecast: mlForecast?.available ? mlForecast : null,
       source: isSample ? 'Illustrative sample dataset (not official mandi data)' : 'Stored market records',
     });
   } catch (err) {
@@ -696,7 +711,7 @@ router.get('/evaluation', async (req, res, next) => {
     const sampleFilter = officialRows.length ? 'AND is_sample = FALSE' : '';
     const { rows } = await pool.query(
       `SELECT mp.recorded_on AS date, mp.modal_price AS "modalPrice",
-              mp.is_sample AS "isSample"
+              mp.arrival_tonnes AS "arrivalTonnes", mp.is_sample AS "isSample"
        FROM mandi_prices mp
        WHERE LOWER(mp.crop) = LOWER($1)
          ${sampleFilter}
@@ -706,15 +721,20 @@ router.get('/evaluation', async (req, res, next) => {
     const daily = new Map();
     for (const row of rows) {
       const date = formatDateOnly(row.date);
-      const day = daily.get(date) ?? { total: 0, count: 0, isSample: false };
+      const day = daily.get(date) ?? { total: 0, count: 0, arrivalTotal: 0, arrivalCount: 0, isSample: false };
       day.total += Number(row.modalPrice);
       day.count += 1;
+      if (row.arrivalTonnes !== null && row.arrivalTonnes !== undefined) {
+        day.arrivalTotal += Number(row.arrivalTonnes);
+        day.arrivalCount += 1;
+      }
       day.isSample ||= row.isSample;
       daily.set(date, day);
     }
     const observations = [...daily.entries()].map(([date, value]) => ({
       date,
       price: value.total / value.count,
+      arrivalTonnes: value.arrivalCount > 0 ? value.arrivalTotal : null,
       isSample: value.isSample,
     }));
     if (observations.length < 3) {
@@ -729,6 +749,10 @@ router.get('/evaluation', async (req, res, next) => {
     const trendModel = fitLinearTrend(training.map((item) => item.price));
     const trendPredictions = test.map((_item, index) => trendModel.predict(training.length + index));
     const actualMean = test.reduce((sum, item) => sum + item.price, 0) / test.length;
+    const isSample = observations.some((item) => item.isSample);
+    const mlResult = !isSample
+      ? await requestMlSeriesForecast({ crop, observations, horizon: 4 })
+      : null;
     res.json({
       crop,
       method: 'chronological holdout; training-period mean baseline and linear trend comparison',
@@ -746,9 +770,19 @@ router.get('/evaluation', async (req, res, next) => {
         linearTrend: calculateMetrics(actual, trendPredictions),
         warning: 'Holdout metrics are exploratory; a short history is not evidence of production forecasting accuracy.',
       },
+      mlComparison: mlResult?.available
+        ? {
+            engine: mlResult.engine,
+            selectedModel: mlResult.selectedModel,
+            selectedModelLabel: mlResult.selectedModelLabel,
+            split: mlResult.evaluation.split,
+            testActualMean: mlResult.evaluation.testActualMean,
+            metricsByModel: mlResult.evaluation.metricsByModel,
+          }
+        : null,
       testActualMean: Number(actualMean.toFixed(2)),
-      isSample: observations.some((item) => item.isSample),
-      warning: observations.some((item) => item.isSample)
+      isSample,
+      warning: isSample
         ? 'Evaluation only demonstrates the method on generated sample data; it is not evidence of real-world forecast accuracy.'
         : 'Small chronological holdout; results do not establish production forecast accuracy.',
     });

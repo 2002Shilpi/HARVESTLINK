@@ -16,6 +16,7 @@ import {
   applyVerifiedMarketCoordinates,
 } from '../server/services/market-coordinates.js';
 import { getMarketCoordinateReport } from '../server/services/market-coordinate-report.js';
+import { requestMlSeriesForecast } from '../server/services/ml-forecast.js';
 import {
   extractCropFromQuery,
   extractQuantityFromQuery,
@@ -556,5 +557,111 @@ test('HarvestLink Phase 2 Market Intelligence verification', async (t) => {
       .set({ Authorization: `Bearer ${fpoToken}` });
     assert.equal(arrivalsRes.status, 200);
     assert.ok(arrivalsRes.body.commodities.some((c) => c.commodity === 'Onion' && c.latestArrivalTonnes > 0));
+
+    // Live Vehicle Assignment & GPS Telemetry workflow
+    const assignForbidden = await request(app)
+      .patch(`/api/orders/${orderId}/assign-vehicle`)
+      .set({ Authorization: `Bearer ${buyerToken}` })
+      .send({ vehicleNumber: 'MH15-9012' });
+    assert.equal(assignForbidden.status, 403);
+
+    const assignRes = await request(app)
+      .patch(`/api/orders/${orderId}/assign-vehicle`)
+      .set({ Authorization: `Bearer ${adminToken}` })
+      .send({
+        vehicleNumber: 'mh15-9012',
+        driverName: 'Kiran Deshmukh',
+        driverPhone: '+91-98220-11223',
+      });
+    assert.equal(assignRes.status, 200);
+    assert.equal(assignRes.body.delivery.vehicleNumber, 'MH15-9012');
+
+    const pingForbidden = await request(app)
+      .post(`/api/orders/${orderId}/location`)
+      .set({ Authorization: `Bearer ${fpoToken}` })
+      .send({ lat: 19.65, lng: 73.81, source: 'gps_browser' });
+    assert.equal(pingForbidden.status, 403);
+
+    const pingInvalid = await request(app)
+      .post(`/api/orders/${orderId}/location`)
+      .set({ Authorization: `Bearer ${adminToken}` })
+      .send({ lat: 99.5, lng: 73.81, source: 'gps_browser' });
+    assert.equal(pingInvalid.status, 400);
+
+    const ping1 = await request(app)
+      .post(`/api/orders/${orderId}/location`)
+      .set({ Authorization: `Bearer ${adminToken}` })
+      .send({ lat: 19.65, lng: 73.81, speedKmph: 42, headingDeg: 195, source: 'gps_browser' });
+    assert.equal(ping1.status, 201);
+    assert.equal(ping1.body.ping.source, 'gps_browser');
+
+    const ping2 = await request(app)
+      .post(`/api/orders/${orderId}/location`)
+      .set({ Authorization: `Bearer ${adminToken}` })
+      .send({ lat: 19.32, lng: 73.45, speedKmph: 51, headingDeg: 210, source: 'gps_hardware' });
+    assert.equal(ping2.status, 201);
+    assert.equal(ping2.body.delivery.telemetrySource, 'gps_hardware');
+    assert.ok(ping2.body.delivery.remainingKm >= 0);
+
+    const fleetBuyer = await request(app)
+      .get('/api/orders/telemetry')
+      .set({ Authorization: `Bearer ${buyerToken}` });
+    assert.equal(fleetBuyer.status, 200);
+    const trackedOrder = fleetBuyer.body.fleet.find((d) => Number(d.orderId) === Number(orderId));
+    assert.ok(trackedOrder);
+    assert.equal(trackedOrder.vehicleNumber, 'MH15-9012');
+    assert.equal(trackedOrder.currentLat, 19.32);
+    assert.equal(trackedOrder.recentPings.length, 2);
+
+    const fleetOutsider = await request(app)
+      .get('/api/orders/telemetry')
+      .set({ Authorization: `Bearer ${outsiderToken}` });
+    assert.equal(fleetOutsider.status, 200);
+    assert.equal(fleetOutsider.body.fleet.length, 0);
+
+    const detailForbidden = await request(app)
+      .get(`/api/orders/${orderId}/telemetry`)
+      .set({ Authorization: `Bearer ${outsiderToken}` });
+    assert.equal(detailForbidden.status, 403);
+
+    const detailFarmer = await request(app)
+      .get(`/api/orders/${orderId}/telemetry`)
+      .set({ Authorization: `Bearer ${fpoToken}` });
+    assert.equal(detailFarmer.status, 200);
+    assert.equal(detailFarmer.body.delivery.vehicleNumber, 'MH15-9012');
+    assert.equal(detailFarmer.body.breadcrumbs.length, 2);
+  });
+
+  await t.test('ML forecast client integrates microservice response and degrades gracefully when offline', async () => {
+    const sampleObs = Array.from({ length: 14 }, (_, idx) => ({
+      date: `2025-01-${String(idx + 1).padStart(2, '0')}`,
+      modalPrice: 20 + idx * 0.5,
+      arrivalTonnes: 100,
+    }));
+
+    const okResult = await requestMlSeriesForecast(
+      { crop: 'Onion', observations: sampleObs, horizon: 3 },
+      {
+        baseUrl: 'http://127.0.0.1:8000',
+        fetchImpl: async () => new Response(JSON.stringify({ available: true, engine: 'python-scikit-learn', selectedModel: 'hybridEnsemble' }), { status: 200 }),
+      },
+    );
+    assert.equal(okResult?.available, true);
+    assert.equal(okResult?.selectedModel, 'hybridEnsemble');
+
+    const offlineResult = await requestMlSeriesForecast(
+      { crop: 'Onion', observations: sampleObs, horizon: 3 },
+      {
+        baseUrl: 'http://127.0.0.1:8000',
+        fetchImpl: async () => { throw new Error('ECONNREFUSED'); },
+      },
+    );
+    assert.equal(offlineResult, null);
+
+    const shortResult = await requestMlSeriesForecast(
+      { crop: 'Onion', observations: sampleObs.slice(0, 5), horizon: 3 },
+      { baseUrl: 'http://127.0.0.1:8000' },
+    );
+    assert.equal(shortResult, null);
   });
 });

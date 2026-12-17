@@ -27,12 +27,13 @@ flowchart LR
     MarketR["/api/markets (Prices · Seasonality · Storage · Net Return)"]
   end
 
-  subgraph Services["Ingestion & Routing Services"]
+  subgraph Services["Ingestion, ML & Routing Services"]
     AgApi["agmarknet.js (data.gov.in API)"]
     AgCsv["agmarknet-csv.js + market-matching.js"]
     Mswc["import-mswc-storage.js (MSWC Warehouses)"]
     CoordVer["market-coordinates.js + update-market-coordinates.js"]
     Osrm["road-routing.js (OSRM Driving Route)"]
+    PyMl["ml-service/ FastAPI (Seasonal Ridge · Random Forest · Hybrid Ensemble)"]
   end
 
   subgraph DB["PostgreSQL Database (harvestlink)"]
@@ -49,6 +50,8 @@ flowchart LR
   Client -->|"HTTPS JSON + Bearer JWT"| API
   API --> DB
   MarketR --> Osrm --> OSRM
+  MarketR -->|"HTTP /forecast/series"| PyMl
+  PyMl --> DB
   OrderR --> Osrm
   AgApi --> DataGov
   AgCsv --> DB
@@ -156,10 +159,34 @@ erDiagram
     bigint order_id FK
     bigint assigned_by FK
     numeric vehicle_capacity
+    text vehicle_number
+    text driver_name
+    text driver_phone
+    double current_lat
+    double current_lng
+    numeric speed_kmph
+    numeric heading_deg
+    text telemetry_source "manual | gps_browser | gps_webhook | gps_hardware"
+    timestamptz last_ping_at
     numeric route_distance_km
     numeric estimated_cost
     integer estimated_minutes
     text status
+  }
+
+  deliveries ||--o{ delivery_gps_pings : "tracks"
+
+  delivery_gps_pings {
+    bigint id PK
+    bigint delivery_id FK
+    bigint order_id FK
+    double lat
+    double lng
+    numeric speed_kmph
+    numeric heading_deg
+    text source "manual | gps_browser | gps_webhook | gps_hardware"
+    bigint recorded_by FK
+    timestamptz recorded_at
   }
 
   markets {
@@ -245,6 +272,19 @@ Evaluated directly against the stored multi-state PostgreSQL dataset (**567,614 
 | **Green Chilli** | 37.86 | **5.13** | **6.13** | **13.66%** | 6.18 | 7.87 | 16.11% |
 | **Soyabean** | 67.49 | 21.81 | 22.66 | 38.06% | **12.33** | **13.59** | **19.67%** |
 
+### A2. Python ML Forecasting Microservice Holdout Evaluation (`ml-service/`, scikit-learn)
+
+Evaluated chronologically over the supervised lag/seasonal window (`trainSamples = 117`, `testSamples = 30`, comparing Mean Baseline, Linear Trend, Seasonal Ridge, Random Forest, and Hybrid Ensemble):
+
+| Crop | Winning Python ML Model | Mean Baseline MAE / sMAPE | Linear Trend MAE / sMAPE | Winning ML MAE (₹/kg) | Winning ML RMSE (₹/kg) | Winning ML sMAPE (%) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| **Tomato** | Random Forest | ₹5.74 / 32.44% | ₹5.73 / 32.39% | **₹4.52** | **₹5.76** | **24.04%** |
+| **Onion** | Random Forest | ₹12.36 / 41.47% | ₹19.35 / 77.96% | **₹3.77** | **₹5.52** | **11.54%** |
+| **Potato** | Random Forest | ₹5.22 / 30.10% | ₹4.53 / 26.21% | **₹2.03** | **₹3.61** | **11.04%** |
+| **Wheat** | Seasonal Ridge | ₹2.00 / 7.27% | ₹2.56 / 9.44% | **₹0.75** | **₹1.07** | **2.66%** |
+| **Green Chilli** | Hybrid Ensemble | ₹5.19 / 13.80% | ₹5.88 / 15.45% | **₹4.51** | **₹5.41** | **11.88%** |
+| **Soyabean** | Hybrid Ensemble | ₹21.78 / 37.98% | ₹11.89 / 18.88% | **₹3.05** | **₹4.33** | **4.58%** |
+
 ### B. Net-Return Recommendations on Verified Yards (500 kg lot, `₹12/km` transport, origin `20.08, 73.69`, 16 Verified Yards)
 
 | Crop | Eligible Verified Markets | Top Recommended Market | Modal Price (₹/kg) | OSRM Driving Distance | Est. Transport Cost | Est. Net Return | Latest Official Date |
@@ -265,5 +305,5 @@ Evaluated directly against the stored multi-state PostgreSQL dataset (**567,614 
 
 1. **Market-Yard Coordinate Coverage (External Blocker):** Out of **91** legacy Maharashtra markets, **16** are strictly verified via OpenStreetMap + MSAMB (`APMC Pune`, `Khed(Chakan)`, `APMC Ahilyanagar`, `APMC Chattrapati Sambhajinagar`, `APMC Partur`, `Chandrapur(Ganjwad)`, `APMC Mumbai`, `Mumbai- Fruit Market`, `Mumbai-Onion & Potato Market`, `APMC Solapur`, `APMC Akluj`, `APMC  Latur`, `Kolhapur(Laxmipuri)`, `Sangli(Phale, Bhajipala Market)`, `APMC Hingoli`, `APMC Ghoti`), while **75** remain `needs_review` with MSAMB APMC codes/addresses/PINs and `1,759` non-legacy markets nationwide remain `unverified` (`eligible_net_return_markets = 16`). Verified `.gov.in` / MSAMB GIS pins or OpenStreetMap yard polygons are required externally to unblock the remaining 75.
 2. **Historical Density:** Imported 2024–2026 historical records cover sampled calendar dates across 7 major states (`Tamil Nadu`: `243,578`, `Maharashtra`: `99,232`, `Uttar Pradesh`: `67,073`, `Madhya Pradesh`: `62,911`, `Gujarat`: `40,408`, `Punjab`: `37,202`, `Karnataka`: `12,265`) plus `2026-12-17` snapshots for other states; full daily backfill is configurable via `fetch-historical-agmarknet.js` and `fetch-multistate-agmarknet.js`.
-3. **Forecasting Baselines:** Current forecasts are exploratory mean ± SD and single-step linear trend baselines (`Onion` linear extrapolation error shows why seasonal/ARIMA/ML models in a dedicated Python forecasting service are recommended next).
-4. **Operational Placeholders Remaining in Scope:** Payment and delivery tracking are manual operational statuses (`payment_status`, `delivery_status`) with no payment gateway or live GPS vehicle telemetry; `LogisticsPane.jsx` fleet status cards are explicitly labeled illustrative placeholders.
+3. **Forecasting Service:** Standalone Python ML forecasting microservice (`ml-service/`) is implemented and integrated via `FORECAST_SERVICE_URL`, providing Seasonal Ridge, Random Forest, and Hybrid Ensemble out-of-sample evaluated multi-step forecasts with automatic statistical baseline fallback when offline.
+4. **Live Vehicle GPS Telemetry:** End-to-end vehicle assignment (`PATCH /api/orders/:id/assign-vehicle`), live GPS ping ingestion & breadcrumb storage (`POST /api/orders/:id/location`, `delivery_gps_pings`), role-scoped fleet & order tracking (`GET /api/orders/telemetry`, `GET /api/orders/:id/telemetry`), live 12s auto-polling, browser Geolocation API broadcasting in `LogisticsPane.jsx`, and real-time map markers in `RouteMap.jsx` are implemented and PostgreSQL-persisted. Only external payment-gateway webhooks (`payment_status`) and third-party physical SIM-tracker webhook subscriptions remain external production integrations.

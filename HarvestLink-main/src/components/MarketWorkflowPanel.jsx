@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useAppContext } from '../context/AppContext';
+import {
+  NetReturnComparisonChart,
+  PriceHistoryChart,
+  ForecastFanChart,
+  SeasonalProfileChart,
+} from './MarketCharts';
 
 const CROPS = ['Tomato', 'Onion', 'Potato', 'Wheat', 'Green Chilli', 'Brinjal', 'Soyabean', 'Cabbage'];
 
@@ -106,7 +112,6 @@ export default function MarketWorkflowPanel() {
   const [storageSearch, setStorageSearch] = useState('');
   const [storageTypeFilter, setStorageTypeFilter] = useState('all');
   const [showAllStorage, setShowAllStorage] = useState(false);
-  const [hoveredPoint, setHoveredPoint] = useState(null);
 
   const reload = useCallback(async () => {
     const requests = [
@@ -664,6 +669,7 @@ export default function MarketWorkflowPanel() {
               title={`Verified Mandi Net-Return Rankings (${recommendation.markets.length} eligible yards)`}
               subtitle={`Ranked by (Modal Price × ${recommendation.quantity} kg) minus estimated road transport cost`}
             >
+              <NetReturnComparisonChart markets={recommendation.markets} quantity={recommendation.quantity} />
               <div className="overflow-x-auto -mx-2 px-2">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
@@ -810,39 +816,7 @@ export default function MarketWorkflowPanel() {
             >
               {history.available ? (
                 <>
-                  <div className="rounded-2xl border border-emerald-200/80 bg-gradient-to-b from-emerald-50/60 to-white p-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <p className="text-xs font-bold text-emerald-950">
-                        {historyInterval[0].toUpperCase() + historyInterval.slice(1)} modal-price averages (latest 30 periods)
-                      </p>
-                      <span className="text-xs font-semibold text-[#0D7A51] tabular-nums">
-                        {hoveredPoint ? `${hoveredPoint.date} · ₹${hoveredPoint.average.toFixed(2)}/kg` : 'Hover or tap bars for period average'}
-                      </span>
-                    </div>
-                    <div className="flex h-36 items-end gap-1 pt-2 border-b border-emerald-200/70 pb-1" role="img" aria-label={`${crop} official ${historyInterval} modal-price trend`}>
-                      {officialTrend.map((point) => {
-                        const minimum = Math.min(...officialTrend.map((item) => item.average));
-                        const maximum = Math.max(...officialTrend.map((item) => item.average));
-                        const height = maximum === minimum ? 55 : 15 + ((point.average - minimum) / (maximum - minimum)) * 80;
-                        return (
-                          <div
-                            key={point.date}
-                            onMouseEnter={() => setHoveredPoint(point)}
-                            onMouseLeave={() => setHoveredPoint(null)}
-                            title={`${point.date} · ₹${point.average.toFixed(2)}/kg`}
-                            className="min-w-1.5 flex-1 rounded-t bg-gradient-to-t from-[#0D7A51] to-emerald-400 hover:from-amber-500 hover:to-amber-400 transition-colors cursor-pointer"
-                            style={{ height: `${height}%` }}
-                          />
-                        );
-                      })}
-                    </div>
-                    {officialTrend.length > 0 && (
-                      <div className="flex justify-between text-[11px] text-slate-500 mt-1.5 tabular-nums">
-                        <span>{officialTrend[0]?.date}</span>
-                        <span>{officialTrend[officialTrend.length - 1]?.date}</span>
-                      </div>
-                    )}
-                  </div>
+                  <PriceHistoryChart crop={crop} points={officialTrend} interval={historyInterval} />
 
                   <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                     {history.series.slice(0, 10).map((series) => (
@@ -903,6 +877,7 @@ export default function MarketWorkflowPanel() {
 
               {!!seasonality.monthly?.length && (
                 <div className="mb-4">
+                  <SeasonalProfileChart monthly={seasonality.monthly} />
                   <p className="text-xs font-bold text-slate-700 mb-2">Month-wise modal averages (12-month profile)</p>
                   <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2">
                     {seasonality.monthly.map((m) => (
@@ -948,10 +923,94 @@ export default function MarketWorkflowPanel() {
           ) : null}
           {seasonalityError && <p className="text-xs text-amber-800">Could not load seasonality: {seasonalityError}</p>}
 
-          {/* Baseline Evaluation + Demand Signal + Arrivals & MSP */}
+          {/* Python ML + Baseline Evaluation + Demand Signal + Arrivals & MSP */}
+          {trend?.mlForecast?.available && (
+            <Section
+              title={`Python ML Price Forecast · ${crop}`}
+              subtitle={trend.mlForecast.selectedModelLabel}
+              badge={
+                <span className="text-[0.68rem] font-bold px-2.5 py-1 rounded-full bg-violet-50 text-violet-700 border border-violet-200">
+                  {trend.mlForecast.engine}
+                </span>
+              }
+            >
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs">
+                {/* Multi-step forecast trajectory */}
+                <div className="lg:col-span-7 space-y-3">
+                  <ForecastFanChart
+                    crop={crop}
+                    historyPoints={officialTrend}
+                    trajectory={trend.mlForecast.trajectory}
+                    modelLabel={trend.mlForecast.selectedModelLabel}
+                  />
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 tabular-nums">
+                    {trend.mlForecast.trajectory.map((step) => (
+                      <div key={step.step} className={`rounded-xl border p-3 ${step.step === 1 ? 'border-emerald-300 bg-emerald-50/70' : 'border-slate-200 bg-slate-50/70'}`}>
+                        <p className="text-[11px] font-bold text-slate-500">Step +{step.step} ({step.targetDate})</p>
+                        <p className="text-base font-extrabold text-slate-900 mt-0.5">{formatInr(step.estimate)}/kg</p>
+                        <p className="text-[10px] text-slate-500 mt-0.5">{formatInr(step.lower)}–{formatInr(step.upper)}</p>
+                      </div>
+                    ))}
+                  </div>
+                  {!!trend.mlForecast.topDrivers?.length && (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-bold text-slate-700">Top model signals:</span>
+                      {trend.mlForecast.topDrivers.map((d) => (
+                        <span key={d.feature} className="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700 tabular-nums">
+                          {d.feature.replace(/_/g, ' ')} ({Math.round(d.importance * 100)}%)
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  <p className="text-[11px] text-slate-500">{trend.mlForecast.warning}</p>
+                </div>
+
+                {/* Chronological Holdout Leaderboard */}
+                {trend.mlForecast.evaluation?.metricsByModel && (
+                  <div className="lg:col-span-5 rounded-xl border border-slate-200 bg-slate-50/60 p-3">
+                    <p className="font-bold text-slate-800 mb-2">
+                      Out-of-sample Holdout ({trend.mlForecast.evaluation.split.trainSamples} train / {trend.mlForecast.evaluation.split.testSamples} test)
+                    </p>
+                    <table className="w-full text-left text-[11px] tabular-nums">
+                      <thead>
+                        <tr className="border-b border-slate-200 text-slate-500">
+                          <th className="py-1">Model</th>
+                          <th className="py-1 text-right">MAE</th>
+                          <th className="py-1 text-right">RMSE</th>
+                          <th className="py-1 text-right">sMAPE</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-200/70">
+                        {[
+                          ['meanBaseline', 'Mean Baseline'],
+                          ['linearTrend', 'Linear Trend'],
+                          ['seasonalRidge', 'Seasonal Ridge'],
+                          ['randomForest', 'Random Forest'],
+                          ['hybridEnsemble', 'Hybrid Ensemble'],
+                        ].map(([key, label]) => {
+                          const m = trend.mlForecast.evaluation.metricsByModel[key];
+                          if (!m) return null;
+                          const isWinner = trend.mlForecast.selectedModel === key;
+                          return (
+                            <tr key={key} className={isWinner ? 'font-bold text-[#0D7A51] bg-emerald-50/70' : 'text-slate-700'}>
+                              <td className="py-1.5 pr-2">{label}{isWinner ? ' ★' : ''}</td>
+                              <td className="py-1.5 text-right">₹{m.mae}</td>
+                              <td className="py-1.5 text-right">₹{m.rmse}</td>
+                              <td className="py-1.5 text-right">{m.smapePercent}%</td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            </Section>
+          )}
+
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {trend?.forecast && (
-              <Section title="Baseline Forecast & Holdout Check" subtitle="Exploratory statistical baselines (not production ML guarantees)">
+              <Section title="Baseline Forecast & Holdout Check" subtitle="Exploratory statistical baselines alongside ML comparison">
                 <div className="space-y-3 text-xs text-slate-700">
                   <div className="grid grid-cols-2 gap-2.5">
                     <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 tabular-nums">
@@ -1244,6 +1303,22 @@ export default function MarketWorkflowPanel() {
                     <span className={`px-2 py-0.5 rounded-full ${order.paymentStatus === 'paid' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'}`}>Payment: {order.paymentStatus}</span>
                     <span className="px-2 py-0.5 rounded-full bg-purple-50 text-purple-700">Delivery: {order.deliveryStatus}</span>
                   </div>
+                  {(order.vehicleNumber || (order.currentLat !== null && order.currentLat !== undefined)) && (
+                    <div className="mt-2.5 rounded-lg border border-slate-200/80 bg-slate-50/80 px-2.5 py-2 text-[11px] text-slate-700 flex flex-wrap items-center justify-between gap-2">
+                      <span>
+                        🚚 <strong className="font-mono text-slate-900">{order.vehicleNumber || 'Assigned'}</strong>
+                        {order.driverName ? ` · ${order.driverName}` : ''}
+                        {order.speedKmph !== null && order.speedKmph !== undefined ? ` · ${Number(order.speedKmph).toFixed(0)} km/h` : ''}
+                      </span>
+                      <span className="font-mono text-[10px] text-slate-600 tabular-nums">
+                        {order.currentLat !== null && order.currentLat !== undefined
+                          ? `${Number(order.currentLat).toFixed(4)}, ${Number(order.currentLng).toFixed(4)}`
+                          : 'Awaiting GPS ping'}
+                        {order.remainingKm !== null && order.remainingKm !== undefined ? ` · ${order.remainingKm} km to drop` : ''}
+                        {order.telemetrySource ? ` (${order.telemetrySource})` : ''}
+                      </span>
+                    </div>
+                  )}
                   {user?.role === 'logistics' && (
                     <div className="mt-3 flex flex-wrap gap-2 pt-2.5 border-t border-slate-100">
                       {order.paymentStatus === 'pending' && <button disabled={busy} onClick={() => updateOrder(order.id, { paymentStatus: 'paid' })} className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 px-2.5 py-1 text-xs font-semibold">Mark payment paid</button>}

@@ -417,16 +417,54 @@ async function upsertUsersAndSeedMarketplace() {
         ]
       );
 
-      // Deliveries
+      // Deliveries with real vehicle assignments & GPS positions along Maharashtra corridors
       const ramId = userIdsByEmail['ram.logistics@harvestlink.in'];
       const gopalId = userIdsByEmail['gopal.logistics@harvestlink.in'];
-      await client.query(
-        `INSERT INTO deliveries (order_id, assigned_by, vehicle_capacity, route_distance_km, estimated_cost, estimated_minutes, status)
+      const now = Date.now();
+      const minsAgo = (m) => new Date(now - m * 60_000).toISOString();
+
+      const { rows: deliveryRows } = await client.query(
+        `INSERT INTO deliveries (
+           order_id, assigned_by, vehicle_capacity, route_distance_km, estimated_cost, estimated_minutes, status,
+           vehicle_number, driver_name, driver_phone, current_lat, current_lng, speed_kmph, heading_deg, telemetry_source, last_ping_at
+         )
          VALUES
-           ($1, $4, 2000, 38.4, 460.80, 48, 'delivered'),
-           ($2, $4, 2000, 34.2, 410.40, 52, 'in_transit'),
-           ($3, $5, 2000, 168.5, 2022.00, 195, 'assigned')`,
-        [order1.rows[0].id, order2.rows[0].id, order3.rows[0].id, ramId, gopalId]
+           ($1, $4, 2000, 38.4, 460.80, 48, 'delivered',   'MH09-4418', 'Ramesh Shinde', '+91-98230-11408', 16.8539, 74.5860, 0.0,   72,  'gps_hardware', $6),
+           ($2, $4, 2000, 34.2, 410.40, 52, 'in_transit',  'MH12-8924', 'Mahesh Kadam',  '+91-98224-55219', 18.6380, 73.8540, 46.5,  182, 'gps_hardware', $7),
+           ($3, $5, 2000, 168.5, 2022.00, 195, 'assigned', 'MH15-3107', 'Suresh Pawar',  '+91-98501-77832', 20.0110, 73.7903, 0.0,   218, 'gps_hardware', $8)
+         RETURNING id, order_id`,
+        [order1.rows[0].id, order2.rows[0].id, order3.rows[0].id, ramId, gopalId, minsAgo(180), minsAgo(2), minsAgo(12)]
+      );
+      const delByOrder = Object.fromEntries(deliveryRows.map((d) => [d.order_id, d.id]));
+
+      // Seed realistic route GPS ping breadcrumbs
+      await client.query(
+        `INSERT INTO delivery_gps_pings (delivery_id, order_id, lat, lng, speed_kmph, heading_deg, source, recorded_by, recorded_at)
+         VALUES
+           ($1,  $4, 16.6945, 74.2721, 18.0, 68,  'gps_hardware', $7, $9),
+           ($1,  $4, 16.7685, 74.4210, 44.0, 70,  'gps_hardware', $7, $10),
+           ($1,  $4, 16.8539, 74.5860, 0.0,  72,  'gps_hardware', $7, $11),
+           ($2,  $5, 18.7655, 73.8661, 22.0, 178, 'gps_hardware', $7, $12),
+           ($2,  $5, 18.6980, 73.8595, 48.2, 180, 'gps_hardware', $7, $13),
+           ($2,  $5, 18.6380, 73.8540, 46.5, 182, 'gps_hardware', $7, $14),
+           ($3,  $6, 20.0110, 73.7903, 0.0,  218, 'gps_hardware', $8, $15)`,
+        [
+          delByOrder[order1.rows[0].id],
+          delByOrder[order2.rows[0].id],
+          delByOrder[order3.rows[0].id],
+          order1.rows[0].id,
+          order2.rows[0].id,
+          order3.rows[0].id,
+          ramId,
+          gopalId,
+          minsAgo(240),
+          minsAgo(210),
+          minsAgo(180),
+          minsAgo(24),
+          minsAgo(12),
+          minsAgo(2),
+          minsAgo(12),
+        ]
       );
 
       // Order Disputes
