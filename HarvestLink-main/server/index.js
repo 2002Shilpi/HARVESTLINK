@@ -9,6 +9,7 @@ import marketsRouter             from './routes/markets.js';
 import offersRouter              from './routes/offers.js';
 import ordersRouter              from './routes/orders.js';
 import disputesRouter            from './routes/disputes.js';
+import alertsRouter              from './routes/alerts.js';
 import { authenticateToken }     from './middleware/auth.js';
 
 const app  = express();
@@ -39,6 +40,7 @@ app.use('/api/markets',  authenticateToken, marketsRouter);
 app.use('/api/offers',   authenticateToken, offersRouter);
 app.use('/api/orders',   authenticateToken, ordersRouter);
 app.use('/api/disputes', authenticateToken, disputesRouter);
+app.use('/api/alerts',   authenticateToken, alertsRouter);
 
 /* ── 404 Fallback ─────────────────────────────────────── */
 app.use((_req, res) => {

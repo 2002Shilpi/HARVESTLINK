@@ -61,8 +61,11 @@ router.get('/', async (req, res, next) => {
       `SELECT o.id, o.quantity, o.unit_price AS "unitPrice", o.total_amount AS "totalAmount",
               o.status, o.payment_status AS "paymentStatus", o.delivery_status AS "deliveryStatus",
               o.created_at AS "createdAt", dp.crop,
-              buyer.name AS "buyerName", buyer.lat AS "buyerLat", buyer.lng AS "buyerLng",
-              farmer.name AS "farmerName", farmer.lat AS "farmerLat", farmer.lng AS "farmerLng",
+              pl.grade AS "cropGrade", pl.fpo_name AS "fpoName",
+              buyer.name AS "buyerName", buyer.organization_name AS "buyerOrg", buyer.credential_id AS "buyerCredentialId",
+              buyer.lat AS "buyerLat", buyer.lng AS "buyerLng",
+              farmer.name AS "farmerName", farmer.organization_name AS "farmerOrg", farmer.credential_id AS "farmerCredentialId",
+              farmer.lat AS "farmerLat", farmer.lng AS "farmerLng",
               d.id AS "deliveryId", d.status AS "routeStatus", d.route_distance_km AS "routeDistanceKm",
               d.estimated_cost AS "estimatedCost", d.estimated_minutes AS "estimatedMinutes",
               d.vehicle_number AS "vehicleNumber", d.driver_name AS "driverName", d.driver_phone AS "driverPhone",
@@ -71,6 +74,7 @@ router.get('/', async (req, res, next) => {
               d.telemetry_source AS "telemetrySource", d.last_ping_at AS "lastPingAt"
        FROM orders o
        JOIN demand_pool dp ON dp.id = o.demand_id
+       LEFT JOIN produce_listings pl ON pl.id = o.listing_id
        JOIN users buyer ON buyer.id = o.buyer_id
        JOIN users farmer ON farmer.id = o.farmer_id
        LEFT JOIN deliveries d ON d.order_id = o.id

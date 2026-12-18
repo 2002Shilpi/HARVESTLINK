@@ -8,19 +8,21 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import Toast from './Toast';
 import { useAppContext } from '../context/AppContext';
+import { useI18n } from '../context/I18nContext';
 import { summarizeOfficialMarketPrices } from '../lib/market-chat';
 
 const TICKER_CROPS = ['Tomato', 'Onion', 'Potato', 'Wheat'];
 
 const ROLE_META = {
-  farmer:    { label: 'Farmer Portal',     color: '#0D7A51', bg: '#E6F4EF', icon: '🧑‍🌾' },
-  buyer:     { label: 'Buyer Dashboard',   color: '#2563EB', bg: '#EFF6FF', icon: '🏢'   },
-  logistics: { label: 'Logistics & Admin', color: '#7C3AED', bg: '#F5F3FF', icon: '🚚'   },
+  farmer:    { labelKey: 'farmerPortal',   color: '#0D7A51', bg: '#E6F4EF', icon: '🧑‍🌾' },
+  buyer:     { labelKey: 'buyerDashboard', color: '#2563EB', bg: '#EFF6FF', icon: '🏢'   },
+  logistics: { labelKey: 'logisticsAdmin', color: '#7C3AED', bg: '#F5F3FF', icon: '🚚'   },
 };
 
 export default function DashboardShell({ children }) {
   const { user, token, logout } = useAuth();
   const { toasts }              = useAppContext();
+  const { lang, setLang, t }    = useI18n();
   const navigate                = useNavigate();
   const [tickerItems, setTickerItems] = useState([]);
   const [tickerIndex, setTickerIndex] = useState(0);
@@ -94,13 +96,13 @@ export default function DashboardShell({ children }) {
                 </span>
               </div>
               <span className="inline-flex sm:hidden text-[0.68rem] font-semibold" style={{ color: meta.color }}>
-                {meta.label}
+                {t(meta.labelKey)}
               </span>
             </div>
             <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full border shrink-0"
               style={{ background: meta.bg, color: meta.color, borderColor: `${meta.color}25` }}>
               <span>{meta.icon}</span>
-              <span>{meta.label}</span>
+              <span>{t(meta.labelKey)}</span>
             </span>
           </div>
 
@@ -138,14 +140,34 @@ export default function DashboardShell({ children }) {
               </div>
             </div>
 
+            {/* Language Switcher: EN | मराठी | हिं */}
+            <div className="inline-flex items-center rounded-xl border border-slate-200 bg-slate-50 p-0.5 text-[11px] font-bold" role="group" aria-label="Language">
+              {[
+                { code: 'en', label: 'EN' },
+                { code: 'mr', label: 'मराठी' },
+                { code: 'hi', label: 'हिं' },
+              ].map((opt) => (
+                <button
+                  key={opt.code}
+                  type="button"
+                  onClick={() => setLang(opt.code)}
+                  className={`px-2 py-1 rounded-lg transition-colors ${
+                    lang === opt.code ? 'bg-white text-[#0D7A51] shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
             <button
               id="logout-btn"
               onClick={handleLogout}
               className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 border border-slate-200 bg-white hover:border-red-300 hover:text-red-600 hover:bg-red-50 transition-all"
-              title="Logout"
+              title={t('logout')}
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-              <span className="hidden sm:inline">Logout</span>
+              <span className="hidden sm:inline">{t('logout')}</span>
             </button>
           </div>
 

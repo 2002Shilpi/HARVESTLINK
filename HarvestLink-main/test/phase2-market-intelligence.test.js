@@ -630,6 +630,46 @@ test('HarvestLink Phase 2 Market Intelligence verification', async (t) => {
     assert.equal(detailFarmer.status, 200);
     assert.equal(detailFarmer.body.delivery.vehicleNumber, 'MH15-9012');
     assert.equal(detailFarmer.body.breadcrumbs.length, 2);
+
+    // Orders include FPO/buyer credential metadata for Digital Trade Receipts
+    const ordersCheck = await request(app)
+      .get('/api/orders')
+      .set({ Authorization: `Bearer ${buyerToken}` });
+    assert.equal(ordersCheck.status, 200);
+    const receiptOrder = ordersCheck.body.orders.find((o) => Number(o.id) === Number(orderId));
+    assert.ok(receiptOrder);
+    assert.equal(receiptOrder.cropGrade, 'A');
+    assert.equal(receiptOrder.fpoName, 'Sahyadri FPO');
+
+    // Price Target Watchlist & Alerts (/api/alerts) evaluated against official prices
+    const invalidAlert = await request(app)
+      .post('/api/alerts')
+      .set({ Authorization: `Bearer ${fpoToken}` })
+      .send({ crop: 'Onion', targetPricePerKg: -5 });
+    assert.equal(invalidAlert.status, 400);
+
+    const createAlert = await request(app)
+      .post('/api/alerts')
+      .set({ Authorization: `Bearer ${fpoToken}` })
+      .send({ crop: 'Onion', targetPricePerKg: 10, direction: 'above' });
+    assert.equal(createAlert.status, 201);
+    assert.equal(createAlert.body.alert.crop, 'Onion');
+
+    const listAlerts = await request(app)
+      .get('/api/alerts')
+      .set({ Authorization: `Bearer ${fpoToken}` });
+    assert.equal(listAlerts.status, 200);
+    assert.equal(listAlerts.body.alerts.length, 1);
+
+    const otherDelete = await request(app)
+      .delete(`/api/alerts/${createAlert.body.alert.id}`)
+      .set({ Authorization: `Bearer ${outsiderToken}` });
+    assert.equal(otherDelete.status, 404);
+
+    const ownDelete = await request(app)
+      .delete(`/api/alerts/${createAlert.body.alert.id}`)
+      .set({ Authorization: `Bearer ${fpoToken}` });
+    assert.equal(ownDelete.status, 200);
   });
 
   await t.test('ML forecast client integrates microservice response and degrades gracefully when offline', async () => {

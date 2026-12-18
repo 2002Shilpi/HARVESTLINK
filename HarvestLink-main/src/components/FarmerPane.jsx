@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useAppContext, calculateRecommendedPrice } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
+import { useI18n } from '../context/I18nContext';
 import { summarizeOfficialMarketPrices } from '../lib/market-chat';
 
 const CROPS = [
@@ -15,11 +16,13 @@ const CROPS = [
 export default function FarmerPane({ voiceCrop, voiceQty, clearVoice, onVoice, onEdit }) {
   const { addListing, addToast, aiPrice, setAiPrice, produceListings } = useAppContext();
   const { user, token } = useAuth();
+  const { t } = useI18n();
 
   // ── Local form state ──
   const [crop,        setCrop]        = useState('tomato');
   const [qty,         setQty]         = useState('50');
   const [isListing,   setListing]     = useState(false);
+  const [editingPrice, setEditingPrice] = useState(false);
   const [flashInput,  setFlashInput]  = useState(false);
   const [priceFlash,  setPriceFlash]  = useState(false);
   const [grade, setGrade] = useState('B');
@@ -137,7 +140,7 @@ export default function FarmerPane({ voiceCrop, voiceQty, clearVoice, onVoice, o
             </svg>
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">Direct Farm-Gate &amp; FPO Listing</h2>
+            <h2 className="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">{t('farmerHeading')}</h2>
             <p className="text-xs text-slate-500 mt-0.5">Publish graded supply lots, aggregate FPO produce, or use voice entry</p>
           </div>
         </div>
@@ -172,7 +175,7 @@ export default function FarmerPane({ voiceCrop, voiceQty, clearVoice, onVoice, o
               </div>
             </button>
             <div className="text-center sm:text-left">
-              <p className="text-sm font-bold text-[#0D7A51]">Tap microphone for voice listing</p>
+              <p className="text-sm font-bold text-[#0D7A51]">{t('voiceBtn')}</p>
               <p className="text-xs text-slate-600 mt-0.5">Browser speech recognition · Supported languages: हिंदी, English, मराठी</p>
             </div>
           </div>
@@ -180,7 +183,7 @@ export default function FarmerPane({ voiceCrop, voiceQty, clearVoice, onVoice, o
           {/* Crop + Qty + Grade + Harvest Date */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-slate-600" htmlFor="crop-select">Crop</label>
+              <label className="text-xs font-semibold text-slate-600" htmlFor="crop-select">{t('cropLabel')}</label>
               <div className="relative">
                 <span className="absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-sm">{cropEmoji}</span>
                 <select
@@ -195,7 +198,7 @@ export default function FarmerPane({ voiceCrop, voiceQty, clearVoice, onVoice, o
               </div>
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-slate-600" htmlFor="qty-input">Quantity</label>
+              <label className="text-xs font-semibold text-slate-600" htmlFor="qty-input">{t('qtyLabel')}</label>
               <div className="relative">
                 <input
                   id="qty-input"
@@ -267,15 +270,43 @@ export default function FarmerPane({ voiceCrop, voiceQty, clearVoice, onVoice, o
           }`}>
             <div>
               <p className="text-[0.7rem] font-bold uppercase tracking-wider text-[#0D7A51]">Listing Ask Price</p>
-              <p className="text-3xl font-extrabold text-[#0D7A51] leading-none mt-1 tabular-nums">
-                ₹{aiPrice}<span className="text-xs font-semibold text-slate-500">/kg</span>
-              </p>
+              {editingPrice ? (
+                <div className="mt-1 flex items-center gap-1.5">
+                  <span className="text-lg font-extrabold text-[#0D7A51]">₹</span>
+                  <input
+                    id="ai-price-input"
+                    type="number"
+                    min="1"
+                    step="0.5"
+                    value={aiPrice}
+                    onChange={(e) => setAiPrice(Number(e.target.value) || 0)}
+                    onKeyDown={(e) => { if (e.key === 'Enter') setEditingPrice(false); }}
+                    className="w-24 rounded-lg border border-[#0D7A51] bg-white px-2 py-1 text-lg font-extrabold text-[#0D7A51] tabular-nums outline-none"
+                    autoFocus
+                  />
+                  <span className="text-xs font-semibold text-slate-500">/kg</span>
+                </div>
+              ) : (
+                <p className="text-3xl font-extrabold text-[#0D7A51] leading-none mt-1 tabular-nums">
+                  ₹{aiPrice}<span className="text-xs font-semibold text-slate-500">/kg</span>
+                </p>
+              )}
               <p className="text-[0.68rem] text-slate-500 mt-1">Illustrative baseline · editable</p>
             </div>
-            <button id="ai-edit-btn" onClick={onEdit}
-              className="flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-xl border border-[#0D7A51] text-[#0D7A51] bg-white hover:bg-[#0D7A51] hover:text-white transition-all">
+            <button
+              id="ai-edit-btn"
+              type="button"
+              onClick={() => {
+                if (editingPrice && (!Number.isFinite(Number(aiPrice)) || Number(aiPrice) <= 0)) {
+                  setAiPrice(calculateRecommendedPrice(crop, qty));
+                }
+                setEditingPrice((prev) => !prev);
+                onEdit?.();
+              }}
+              className="flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-xl border border-[#0D7A51] text-[#0D7A51] bg-white hover:bg-[#0D7A51] hover:text-white transition-all"
+            >
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-              Edit
+              {editingPrice ? 'Save' : 'Edit'}
             </button>
           </div>
 
@@ -295,7 +326,7 @@ export default function FarmerPane({ voiceCrop, voiceQty, clearVoice, onVoice, o
             ) : (
               <>
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-                List Produce Now
+                {t('listProduceBtn')}
               </>
             )}
           </button>

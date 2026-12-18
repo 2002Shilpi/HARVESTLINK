@@ -65,6 +65,7 @@ export default function BuyerPane() {
   }, [addToast]);
 
   const handleOpenPoolClick = useCallback(() => {
+    window.dispatchEvent(new CustomEvent('hl:open-tab', { detail: 'trade' }));
     document.getElementById('market-workflows')?.scrollIntoView({ behavior: 'smooth' });
   }, []);
 

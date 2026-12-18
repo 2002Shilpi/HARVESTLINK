@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useAppContext } from '../context/AppContext';
+import { useI18n } from '../context/I18nContext';
+import { downloadCsv } from '../lib/csv-export';
+import OrderReceiptModal from './modals/OrderReceiptModal';
 import {
   NetReturnComparisonChart,
   PriceHistoryChart,
@@ -62,6 +65,7 @@ function Field({ label, ...props }) {
 export default function MarketWorkflowPanel() {
   const { token, user, updateCredentials } = useAuth();
   const { produceListings, buyerDemand, addToast, refreshAll } = useAppContext();
+  const { t } = useI18n();
   const [crop, setCrop] = useState('Tomato');
   const [quantity, setQuantity] = useState('100');
   const [prices, setPrices] = useState([]);
@@ -112,20 +116,25 @@ export default function MarketWorkflowPanel() {
   const [storageSearch, setStorageSearch] = useState('');
   const [storageTypeFilter, setStorageTypeFilter] = useState('all');
   const [showAllStorage, setShowAllStorage] = useState(false);
+  const [alerts, setAlerts] = useState([]);
+  const [alertForm, setAlertForm] = useState({ crop: 'Onion', targetPricePerKg: '25', direction: 'above', district: '' });
+  const [selectedReceiptOrder, setSelectedReceiptOrder] = useState(null);
 
   const reload = useCallback(async () => {
     const requests = [
       api.request('/api/offers', token),
       api.request('/api/orders', token),
       api.request('/api/disputes', token),
+      api.request('/api/alerts', token).catch(() => ({ alerts: [] })),
     ];
     if (user?.role === 'logistics') {
       requests.push(api.request('/api/auth/verifications', token));
     }
-    const [offerData, orderData, disputeData, verificationsData] = await Promise.all(requests);
+    const [offerData, orderData, disputeData, alertData, verificationsData] = await Promise.all(requests);
     setOffers(offerData.offers);
     setOrders(orderData.orders);
     setDisputes(disputeData.disputes);
+    setAlerts(alertData?.alerts ?? []);
     if (verificationsData) setVerificationQueue(verificationsData.users);
   }, [token, user?.role]);
 
@@ -218,6 +227,14 @@ export default function MarketWorkflowPanel() {
   useEffect(() => {
     loadMarket().catch((error) => addToast(`Could not load market comparison: ${error.message}`, 'error'));
   }, [loadMarket, addToast]);
+
+  useEffect(() => {
+    const onOpenTab = (event) => {
+      if (event?.detail) setActiveTab(event.detail);
+    };
+    window.addEventListener('hl:open-tab', onOpenTab);
+    return () => window.removeEventListener('hl:open-tab', onOpenTab);
+  }, []);
 
   const myDemands = useMemo(
     () => buyerDemand.filter((demand) => Number(demand.buyerId) === Number(user?.id)),
@@ -414,6 +431,42 @@ export default function MarketWorkflowPanel() {
     }
   };
 
+  const submitAlert = async (event) => {
+    event.preventDefault();
+    setBusy(true);
+    try {
+      await api.request('/api/alerts', token, {
+        method: 'POST',
+        body: JSON.stringify({
+          crop: alertForm.crop,
+          targetPricePerKg: Number(alertForm.targetPricePerKg),
+          direction: alertForm.direction,
+          district: alertForm.district.trim() || undefined,
+        }),
+      });
+      setAlertForm({ ...alertForm, targetPricePerKg: '', district: '' });
+      await reload();
+      addToast('Price alert saved to your watchlist.', 'success');
+    } catch (error) {
+      addToast(`Alert failed: ${error.message}`, 'error');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const deleteAlert = async (alertId) => {
+    setBusy(true);
+    try {
+      await api.request(`/api/alerts/${alertId}`, token, { method: 'DELETE' });
+      await reload();
+      addToast('Alert removed.', 'success');
+    } catch (error) {
+      addToast(`Could not remove alert: ${error.message}`, 'error');
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const openOffers = offers.filter((offer) => offer.status === 'proposed');
   const officialTrend = useMemo(() => {
     if (!history?.available) return [];
@@ -456,11 +509,11 @@ export default function MarketWorkflowPanel() {
   const topMarket = recommendation?.recommendation ?? null;
 
   const tabs = [
-    { id: 'overview', label: 'Prices & Net Return', count: recommendation?.markets?.length || null },
-    { id: 'analytics', label: 'Trends & Seasonality', count: null },
-    { id: 'storage', label: 'Storage & Sale Window', count: storageFacilities.length || null },
-    { id: 'trade', label: 'Offers & Orders', count: (myVisibleOffers.length + orders.length) || null },
-    { id: 'governance', label: 'Verification & Disputes', count: openDisputesCount || null },
+    { id: 'overview', label: t('tabOverview'), count: recommendation?.markets?.length || null },
+    { id: 'analytics', label: t('tabAnalytics'), count: null },
+    { id: 'storage', label: t('tabStorage'), count: storageFacilities.length || null },
+    { id: 'trade', label: t('tabTrade'), count: (myVisibleOffers.length + orders.length) || null },
+    { id: 'governance', label: t('tabGovernance'), count: openDisputesCount || null },
   ];
 
   return (
@@ -470,9 +523,9 @@ export default function MarketWorkflowPanel() {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div>
             <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[0.68rem] font-bold uppercase tracking-wider text-[#0D7A51] mb-1.5">
-              Market Intelligence Hub
+              {t('hubTagline')}
             </div>
-            <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">Mandi Prices, Seasonality &amp; Net-Return Discovery</h2>
+            <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">{t('hubTitle')}</h2>
           </div>
 
           {sourceStatus && (
@@ -531,7 +584,7 @@ export default function MarketWorkflowPanel() {
         {/* 4-column Filter Controls */}
         <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-600">
-            <span>Commodity</span>
+            <span>{t('commodity')}</span>
             <select
               value={crop}
               onChange={(event) => setCrop(event.target.value)}
@@ -540,9 +593,9 @@ export default function MarketWorkflowPanel() {
               {CROPS.map((item) => <option key={item}>{item}</option>)}
             </select>
           </label>
-          <Field label="Quantity for net return (kg)" type="number" min="1" value={quantity} onChange={(event) => setQuantity(event.target.value)} />
+          <Field label={t('qtyNetReturn')} type="number" min="1" value={quantity} onChange={(event) => setQuantity(event.target.value)} />
           <Field
-            label={`Transport rate (₹/km${sourceStatus?.defaultTransportRate != null ? ` · default ₹${sourceStatus.defaultTransportRate}` : ''})`}
+            label={`${t('transportRate')} (₹/km${sourceStatus?.defaultTransportRate != null ? ` · default ₹${sourceStatus.defaultTransportRate}` : ''})`}
             type="number"
             min="0"
             step="0.01"
@@ -551,7 +604,7 @@ export default function MarketWorkflowPanel() {
             onChange={(event) => setTransportRate(event.target.value)}
           />
           <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-600">
-            <span>Historical interval</span>
+            <span>{t('historicalInterval')}</span>
             <select
               value={historyInterval}
               onChange={(event) => setHistoryInterval(event.target.value)}
@@ -572,7 +625,7 @@ export default function MarketWorkflowPanel() {
               className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3.5 py-1.5 font-bold text-emerald-900 hover:bg-emerald-100 transition-colors disabled:opacity-50"
             >
               <span>📍</span>
-              {locating ? 'Detecting location…' : 'Use my current location'}
+              {locating ? 'Detecting location…' : t('useLocation')}
             </button>
             {customLocation && (
               <>
@@ -668,6 +721,29 @@ export default function MarketWorkflowPanel() {
             <Section
               title={`Verified Mandi Net-Return Rankings (${recommendation.markets.length} eligible yards)`}
               subtitle={`Ranked by (Modal Price × ${recommendation.quantity} kg) minus estimated road transport cost`}
+              badge={
+                <button
+                  type="button"
+                  onClick={() => downloadCsv(
+                    `net-return-${crop.toLowerCase()}-${recommendation.quantity}kg.csv`,
+                    [
+                      { label: 'Rank', key: 'Rank' },
+                      { label: 'Market', key: 'market' },
+                      { label: 'District', key: 'district' },
+                      { label: 'State', key: 'state' },
+                      { label: 'Modal_Price_INR_kg', key: 'modalPrice' },
+                      { label: 'Distance_km', key: 'distanceKm' },
+                      { label: 'Transport_Cost_INR', key: 'transportCost' },
+                      { label: 'Est_Net_Return_INR', key: 'estimatedNetReturn' },
+                      { label: 'Data_Date', key: 'recordedOn' },
+                    ],
+                    recommendation.markets.map((m, i) => ({ ...m, Rank: i + 1 }))
+                  )}
+                  className="rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 text-xs font-bold text-[#0D7A51] transition-colors"
+                >
+                  ⬇ {t('exportCsv')}
+                </button>
+              }
             >
               <NetReturnComparisonChart markets={recommendation.markets} quantity={recommendation.quantity} />
               <div className="overflow-x-auto -mx-2 px-2">
@@ -730,18 +806,142 @@ export default function MarketWorkflowPanel() {
             </div>
           )}
 
+          {/* Price Target Watchlist & Alerts */}
+          <Section
+            title={t('watchlistTitle')}
+            subtitle="Checked automatically against latest official AGMARKNET mandi records"
+            badge={
+              <span className="text-[0.68rem] font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 tabular-nums">
+                {alerts.filter((a) => a.triggered).length} triggered · {alerts.length} active
+              </span>
+            }
+          >
+            <form onSubmit={submitAlert} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 mb-4">
+              <select
+                value={alertForm.crop}
+                onChange={(e) => setAlertForm({ ...alertForm, crop: e.target.value })}
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900"
+              >
+                {CROPS.map((c) => <option key={c} value={c}>{c}</option>)}
+              </select>
+              <select
+                value={alertForm.direction}
+                onChange={(e) => setAlertForm({ ...alertForm, direction: e.target.value })}
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900"
+              >
+                <option value="above">Price ≥ Target (₹/kg)</option>
+                <option value="below">Price ≤ Target (₹/kg)</option>
+              </select>
+              <input
+                type="number"
+                step="0.5"
+                min="1"
+                required
+                value={alertForm.targetPricePerKg}
+                onChange={(e) => setAlertForm({ ...alertForm, targetPricePerKg: e.target.value })}
+                placeholder="Target ₹/kg (e.g. 30)"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-mono"
+              />
+              <input
+                type="text"
+                value={alertForm.district}
+                onChange={(e) => setAlertForm({ ...alertForm, district: e.target.value })}
+                placeholder="District (optional, e.g. Pune)"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs"
+              />
+              <button
+                type="submit"
+                disabled={busy}
+                className="rounded-xl bg-[#0D7A51] hover:bg-[#0A6845] px-3.5 py-2 text-xs font-bold text-white transition-colors disabled:opacity-50"
+              >
+                🔔 {t('addAlert')}
+              </button>
+            </form>
+
+            {!alerts.length ? (
+              <p className="text-xs text-slate-500">No price alerts configured yet. Add a crop target above.</p>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                {alerts.map((al) => (
+                  <div
+                    key={al.id}
+                    className={`flex items-center justify-between gap-3 rounded-xl border p-3 ${
+                      al.triggered ? 'border-emerald-300 bg-emerald-50/70' : 'border-slate-200 bg-slate-50/60'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <strong className="text-slate-900">{al.crop}</strong>
+                        <span className="font-mono text-slate-700">
+                          {al.direction === 'below' ? '≤' : '≥'} ₹{al.targetPricePerKg}/kg
+                        </span>
+                        {al.district && <span className="text-slate-500">· {al.district}</span>}
+                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                          al.triggered ? 'bg-[#0D7A51] text-white' : 'bg-slate-200 text-slate-700'
+                        }`}>
+                          {al.triggered ? t('alertTriggered') : t('alertWatching')}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-slate-600 mt-1 tabular-nums truncate">
+                        {al.latestModalPrice !== null
+                          ? `Latest ${al.latestDate}: ₹${al.latestModalPrice}/kg @ ${al.latestMarket}${al.matchingMarketsCount > 0 ? ` (${al.matchingMarketsCount} mandi hit)` : ''}`
+                          : 'No official records matching filter yet'}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => deleteAlert(al.id)}
+                      className="rounded-lg border border-slate-200 bg-white hover:bg-red-50 hover:text-red-700 px-2 py-1 text-[11px] font-bold text-slate-500 shrink-0"
+                      title="Delete alert"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </Section>
+
           {/* Latest Stored Prices Table with Live Search */}
           <Section
             title={`Official Stored Mandi Prices · ${crop}`}
             subtitle={`Showing ${Math.min(filteredPrices.length, 50)} of ${filteredPrices.length} matching records (${prices.length} total)`}
             badge={
-              <input
-                type="search"
-                value={priceSearch}
-                onChange={(e) => setPriceSearch(e.target.value)}
-                placeholder="Filter market, district, state…"
-                className="w-full sm:w-64 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-900 outline-none focus:bg-white focus:border-[#0D7A51]"
-              />
+              <div className="flex flex-wrap items-center gap-2">
+                <input
+                  type="search"
+                  value={priceSearch}
+                  onChange={(e) => setPriceSearch(e.target.value)}
+                  placeholder="Filter market, district, state…"
+                  className="w-full sm:w-56 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-900 outline-none focus:bg-white focus:border-[#0D7A51]"
+                />
+                {filteredPrices.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => downloadCsv(
+                      `mandi-prices-${crop.toLowerCase()}.csv`,
+                      [
+                        { label: 'Market', key: 'market' },
+                        { label: 'District', key: 'district' },
+                        { label: 'State', key: 'state' },
+                        { label: 'Variety', key: 'variety' },
+                        { label: 'Grade', key: 'grade' },
+                        { label: 'Min_Price_INR_kg', key: 'minPrice' },
+                        { label: 'Modal_Price_INR_kg', key: 'modalPrice' },
+                        { label: 'Max_Price_INR_kg', key: 'maxPrice' },
+                        { label: 'Recorded_On', get: (r) => String(r.recordedOn).slice(0, 10) },
+                        { label: 'Coord_Status', key: 'coordinateStatus' },
+                        { label: 'Source', key: 'source' },
+                      ],
+                      filteredPrices
+                    )}
+                    className="rounded-xl border border-slate-200 bg-white hover:bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700"
+                  >
+                    ⬇ {t('exportCsv')}
+                  </button>
+                )}
+              </div>
             }
           >
             {filteredPrices.length > 0 ? (
@@ -1288,7 +1488,34 @@ export default function MarketWorkflowPanel() {
               </div>
             )}
 
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Confirmed orders ({orders.length})</p>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Confirmed orders ({orders.length})</p>
+              {orders.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => downloadCsv(
+                    'harvestlink-confirmed-orders.csv',
+                    [
+                      { label: 'Order_ID', key: 'id' },
+                      { label: 'Crop', key: 'crop' },
+                      { label: 'Grade', key: 'cropGrade' },
+                      { label: 'Qty_kg', key: 'quantity' },
+                      { label: 'Unit_Price_INR', key: 'unitPrice' },
+                      { label: 'Total_INR', key: 'totalAmount' },
+                      { label: 'Farmer', key: 'farmerName' },
+                      { label: 'Buyer', key: 'buyerName' },
+                      { label: 'Payment_Status', key: 'paymentStatus' },
+                      { label: 'Delivery_Status', key: 'deliveryStatus' },
+                      { label: 'Vehicle', key: 'vehicleNumber' },
+                    ],
+                    orders
+                  )}
+                  className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700"
+                >
+                  ⬇ {t('exportCsv')}
+                </button>
+              )}
+            </div>
             {!orders.length && <p className="text-sm text-slate-500">No confirmed orders yet.</p>}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {orders.map((order) => (
@@ -1319,14 +1546,23 @@ export default function MarketWorkflowPanel() {
                       </span>
                     </div>
                   )}
-                  {user?.role === 'logistics' && (
-                    <div className="mt-3 flex flex-wrap gap-2 pt-2.5 border-t border-slate-100">
-                      {order.paymentStatus === 'pending' && <button disabled={busy} onClick={() => updateOrder(order.id, { paymentStatus: 'paid' })} className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 px-2.5 py-1 text-xs font-semibold">Mark payment paid</button>}
-                      {order.deliveryStatus === 'assigned' && <button disabled={busy} onClick={() => updateOrder(order.id, { deliveryStatus: 'picked_up' })} className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-purple-50 px-2.5 py-1 text-xs font-semibold">Mark picked up</button>}
-                      {order.deliveryStatus === 'picked_up' && <button disabled={busy} onClick={() => updateOrder(order.id, { deliveryStatus: 'in_transit' })} className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-purple-50 px-2.5 py-1 text-xs font-semibold">Mark in transit</button>}
-                      {order.deliveryStatus === 'in_transit' && <button disabled={busy} onClick={() => updateOrder(order.id, { deliveryStatus: 'delivered' })} className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 px-2.5 py-1 text-xs font-semibold">Mark delivered</button>}
-                    </div>
-                  )}
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-slate-100">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedReceiptOrder(order)}
+                      className="rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 text-xs font-bold text-[#0D7A51]"
+                    >
+                      🧾 {t('viewReceipt')}
+                    </button>
+                    {user?.role === 'logistics' && (
+                      <div className="flex flex-wrap gap-2">
+                        {order.paymentStatus === 'pending' && <button disabled={busy} onClick={() => updateOrder(order.id, { paymentStatus: 'paid' })} className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 px-2.5 py-1 text-xs font-semibold">Mark payment paid</button>}
+                        {order.deliveryStatus === 'assigned' && <button disabled={busy} onClick={() => updateOrder(order.id, { deliveryStatus: 'picked_up' })} className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-purple-50 px-2.5 py-1 text-xs font-semibold">Mark picked up</button>}
+                        {order.deliveryStatus === 'picked_up' && <button disabled={busy} onClick={() => updateOrder(order.id, { deliveryStatus: 'in_transit' })} className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-purple-50 px-2.5 py-1 text-xs font-semibold">Mark in transit</button>}
+                        {order.deliveryStatus === 'in_transit' && <button disabled={busy} onClick={() => updateOrder(order.id, { deliveryStatus: 'delivered' })} className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 px-2.5 py-1 text-xs font-semibold">Mark delivered</button>}
+                      </div>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
@@ -1437,6 +1673,9 @@ export default function MarketWorkflowPanel() {
             )}
           </Section>
         </div>
+      )}
+      {selectedReceiptOrder && (
+        <OrderReceiptModal order={selectedReceiptOrder} onClose={() => setSelectedReceiptOrder(null)} />
       )}
     </div>
   );

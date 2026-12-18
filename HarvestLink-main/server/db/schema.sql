@@ -315,3 +315,15 @@ ALTER TABLE deliveries ADD COLUMN IF NOT EXISTS telemetry_source TEXT NOT NULL D
 ALTER TABLE deliveries ADD COLUMN IF NOT EXISTS last_ping_at TIMESTAMPTZ;
 
 CREATE INDEX IF NOT EXISTS idx_delivery_gps_order_time ON delivery_gps_pings(order_id, recorded_at DESC);
+
+CREATE TABLE IF NOT EXISTS price_alerts (
+  id BIGSERIAL PRIMARY KEY,
+  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  crop TEXT NOT NULL,
+  target_price_per_kg NUMERIC NOT NULL CHECK (target_price_per_kg > 0),
+  direction TEXT NOT NULL DEFAULT 'above' CHECK (direction IN ('above', 'below')),
+  district TEXT,
+  active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_price_alerts_user ON price_alerts(user_id);
