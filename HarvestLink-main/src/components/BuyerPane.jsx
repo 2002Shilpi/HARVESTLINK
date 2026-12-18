@@ -3,11 +3,17 @@ import { useAppContext } from '../context/AppContext';
 import DemandCard from './DemandCard';
 
 const CROP_META = {
-  Tomato: { emoji: '🍅', buyerIcon: '👥' },
-  Onion:  { emoji: '🧅', buyerIcon: '🏢' },
-  Potato: { emoji: '🥔', buyerIcon: '🏨' },
-  Wheat:  { emoji: '🌾', buyerIcon: '🏪' },
-  Chilli: { emoji: '🌶', buyerIcon: '🏬' },
+  Tomato:  { emoji: '🍅', buyerIcon: '👥' },
+  Onion:   { emoji: '🧅', buyerIcon: '🏢' },
+  Potato:  { emoji: '🥔', buyerIcon: '🏨' },
+  Wheat:   { emoji: '🌾', buyerIcon: '🏪' },
+  Chilli:  { emoji: '🌶', buyerIcon: '🏬' },
+  Brinjal: { emoji: '🍆', buyerIcon: '🛒' },
+  Banana:  { emoji: '🍌', buyerIcon: '🏢' },
+  Maize:   { emoji: '🌽', buyerIcon: '🏭' },
+  Soyabean:{ emoji: '🫘', buyerIcon: '🏭' },
+  Cabbage: { emoji: '🥬', buyerIcon: '🛒' },
+  'Ginger(Green)': { emoji: '🫚', buyerIcon: '🏬' },
 };
 
 const toCardData = (d) => {

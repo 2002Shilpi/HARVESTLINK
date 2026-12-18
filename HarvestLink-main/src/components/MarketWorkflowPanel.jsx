@@ -11,7 +11,7 @@ import {
   SeasonalProfileChart,
 } from './MarketCharts';
 
-const CROPS = ['Tomato', 'Onion', 'Potato', 'Wheat', 'Green Chilli', 'Brinjal', 'Soyabean', 'Cabbage'];
+const CROPS = ['Tomato', 'Onion', 'Potato', 'Wheat', 'Green Chilli', 'Brinjal', 'Soyabean', 'Cabbage', 'Banana', 'Maize', 'Ginger(Green)'];
 
 function formatInr(value) {
   if (value === null || value === undefined || Number.isNaN(Number(value))) return 'Unavailable';
@@ -111,11 +111,16 @@ export default function MarketWorkflowPanel() {
   const [capacity, setCapacity] = useState('2000');
   const [routePlan, setRoutePlan] = useState(null);
   const [busy, setBusy] = useState(false);
-  const [activeTab, setActiveTab] = useState('overview');
+  const role = user?.role || 'farmer';
+  const isFarmer = role === 'farmer';
+  const isBuyer = role === 'buyer';
+  const isLogistics = role === 'logistics';
+  const [activeTab, setActiveTab] = useState(() => (role === 'farmer' ? 'overview' : 'trade'));
   const [priceSearch, setPriceSearch] = useState('');
   const [storageSearch, setStorageSearch] = useState('');
   const [storageTypeFilter, setStorageTypeFilter] = useState('all');
   const [showAllStorage, setShowAllStorage] = useState(false);
+  const [offerHistoryFilter, setOfferHistoryFilter] = useState('all');
   const [alerts, setAlerts] = useState([]);
   const [alertForm, setAlertForm] = useState({ crop: 'Onion', targetPricePerKg: '25', direction: 'above', district: '' });
   const [selectedReceiptOrder, setSelectedReceiptOrder] = useState(null);
@@ -227,6 +232,10 @@ export default function MarketWorkflowPanel() {
   useEffect(() => {
     loadMarket().catch((error) => addToast(`Could not load market comparison: ${error.message}`, 'error'));
   }, [loadMarket, addToast]);
+
+  useEffect(() => {
+    setActiveTab(role === 'farmer' ? 'overview' : 'trade');
+  }, [role]);
 
   useEffect(() => {
     const onOpenTab = (event) => {
@@ -505,16 +514,33 @@ export default function MarketWorkflowPanel() {
   const myVisibleOffers = openOffers.filter(
     (offer) => Number(user?.id) === Number(user?.role === 'farmer' ? offer.farmerId : offer.buyerId)
   );
+  const dealHistory = offers.filter((offer) => offer.status !== 'proposed');
+  const filteredDealHistory = dealHistory.filter(
+    (offer) => offerHistoryFilter === 'all' || offer.status === offerHistoryFilter
+  );
   const openDisputesCount = disputes.filter((d) => ['open', 'under_review'].includes(d.status)).length;
   const topMarket = recommendation?.recommendation ?? null;
 
-  const tabs = [
-    { id: 'overview', label: t('tabOverview'), count: recommendation?.markets?.length || null },
-    { id: 'analytics', label: t('tabAnalytics'), count: null },
-    { id: 'storage', label: t('tabStorage'), count: storageFacilities.length || null },
-    { id: 'trade', label: t('tabTrade'), count: (myVisibleOffers.length + orders.length) || null },
-    { id: 'governance', label: t('tabGovernance'), count: openDisputesCount || null },
-  ];
+  const tabs = isFarmer
+    ? [
+        { id: 'overview', label: t('tabOverview'), count: recommendation?.markets?.length || null },
+        { id: 'analytics', label: t('tabAnalytics'), count: null },
+        { id: 'storage', label: t('tabStorage'), count: storageFacilities.length || null },
+        { id: 'trade', label: t('tabTrade'), count: (myVisibleOffers.length + orders.length) || null },
+        { id: 'governance', label: t('tabGovernance'), count: openDisputesCount || null },
+      ]
+    : isBuyer
+      ? [
+          { id: 'trade', label: t('tabTrade'), count: (myVisibleOffers.length + orders.length) || null },
+          { id: 'overview', label: 'Market Price Benchmarks', count: prices.length || null },
+          { id: 'analytics', label: t('tabAnalytics'), count: null },
+          { id: 'governance', label: t('tabGovernance'), count: openDisputesCount || null },
+        ]
+      : [
+          { id: 'trade', label: 'Deliveries & Orders', count: orders.length || null },
+          { id: 'governance', label: t('tabGovernance'), count: (verificationQueue.length + openDisputesCount) || null },
+          { id: 'storage', label: 'Storage Directory', count: storageFacilities.length || null },
+        ];
 
   return (
     <div id="market-workflows" className="mt-6 flex flex-col gap-5">
@@ -581,69 +607,77 @@ export default function MarketWorkflowPanel() {
           )}
         </div>
 
-        {/* 4-column Filter Controls */}
-        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-600">
-            <span>{t('commodity')}</span>
-            <select
-              value={crop}
-              onChange={(event) => setCrop(event.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none focus:bg-white focus:border-[#0D7A51] focus:ring-2 focus:ring-[#0D7A51]/15"
-            >
-              {CROPS.map((item) => <option key={item}>{item}</option>)}
-            </select>
-          </label>
-          <Field label={t('qtyNetReturn')} type="number" min="1" value={quantity} onChange={(event) => setQuantity(event.target.value)} />
-          <Field
-            label={`${t('transportRate')} (₹/km${sourceStatus?.defaultTransportRate != null ? ` · default ₹${sourceStatus.defaultTransportRate}` : ''})`}
-            type="number"
-            min="0"
-            step="0.01"
-            placeholder={sourceStatus?.defaultTransportRate != null ? String(sourceStatus.defaultTransportRate) : 'Enter ₹/km'}
-            value={transportRate}
-            onChange={(event) => setTransportRate(event.target.value)}
-          />
-          <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-600">
-            <span>{t('historicalInterval')}</span>
-            <select
-              value={historyInterval}
-              onChange={(event) => setHistoryInterval(event.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none focus:bg-white focus:border-[#0D7A51] focus:ring-2 focus:ring-[#0D7A51]/15"
-            >
-              <option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option>
-            </select>
-          </label>
-        </div>
-
-        {/* Location Pill Row */}
-        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-slate-100 text-xs">
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={useCurrentLocation}
-              disabled={locating}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3.5 py-1.5 font-bold text-emerald-900 hover:bg-emerald-100 transition-colors disabled:opacity-50"
-            >
-              <span>📍</span>
-              {locating ? 'Detecting location…' : t('useLocation')}
-            </button>
-            {customLocation && (
+        {/* Role-aware Filter Controls */}
+        {!isLogistics && (
+          <div className={`mt-4 grid grid-cols-1 sm:grid-cols-2 ${isFarmer ? 'lg:grid-cols-4' : 'lg:grid-cols-2'} gap-3`}>
+            <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-600">
+              <span>{t('commodity')}</span>
+              <select
+                value={crop}
+                onChange={(event) => setCrop(event.target.value)}
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none focus:bg-white focus:border-[#0D7A51] focus:ring-2 focus:ring-[#0D7A51]/15"
+              >
+                {CROPS.map((item) => <option key={item}>{item}</option>)}
+              </select>
+            </label>
+            {isFarmer && (
               <>
-                <span className="text-slate-600 tabular-nums">Browser GPS: ({customLocation.lat}, {customLocation.lng})</span>
-                <button type="button" onClick={() => setCustomLocation(null)} className="text-blue-700 font-semibold hover:underline">Reset</button>
+                <Field label={t('qtyNetReturn')} type="number" min="1" value={quantity} onChange={(event) => setQuantity(event.target.value)} />
+                <Field
+                  label={`${t('transportRate')} (₹/km${sourceStatus?.defaultTransportRate != null ? ` · default ₹${sourceStatus.defaultTransportRate}` : ''})`}
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder={sourceStatus?.defaultTransportRate != null ? String(sourceStatus.defaultTransportRate) : 'Enter ₹/km'}
+                  value={transportRate}
+                  onChange={(event) => setTransportRate(event.target.value)}
+                />
               </>
             )}
-            {!customLocation && recommendation?.origin && (
-              <span className="text-slate-500 tabular-nums">Origin coordinates: ({recommendation.origin.lat}, {recommendation.origin.lng})</span>
+            <label className="flex flex-col gap-1.5 text-xs font-semibold text-slate-600">
+              <span>{t('historicalInterval')}</span>
+              <select
+                value={historyInterval}
+                onChange={(event) => setHistoryInterval(event.target.value)}
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none focus:bg-white focus:border-[#0D7A51] focus:ring-2 focus:ring-[#0D7A51]/15"
+              >
+                <option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option>
+              </select>
+            </label>
+          </div>
+        )}
+
+        {/* Location Pill Row (Farmer Net-Return Origin) */}
+        {isFarmer && (
+          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-slate-100 text-xs">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={useCurrentLocation}
+                disabled={locating}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3.5 py-1.5 font-bold text-emerald-900 hover:bg-emerald-100 transition-colors disabled:opacity-50"
+              >
+                <span>📍</span>
+                {locating ? 'Detecting location…' : t('useLocation')}
+              </button>
+              {customLocation && (
+                <>
+                  <span className="text-slate-600 tabular-nums">Browser GPS: ({customLocation.lat}, {customLocation.lng})</span>
+                  <button type="button" onClick={() => setCustomLocation(null)} className="text-blue-700 font-semibold hover:underline">Reset</button>
+                </>
+              )}
+              {!customLocation && recommendation?.origin && (
+                <span className="text-slate-500 tabular-nums">Origin coordinates: ({recommendation.origin.lat}, {recommendation.origin.lng})</span>
+              )}
+            </div>
+            {marketLoading && (
+              <span role="status" className="inline-flex items-center gap-1.5 font-semibold text-[#0D7A51]">
+                <svg className="solver-ring w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+                Updating live market data…
+              </span>
             )}
           </div>
-          {marketLoading && (
-            <span role="status" className="inline-flex items-center gap-1.5 font-semibold text-[#0D7A51]">
-              <svg className="solver-ring w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-              Updating live market data…
-            </span>
-          )}
-        </div>
+        )}
 
         {marketError && <p role="alert" className="mt-3 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-medium text-red-700">Could not load market data: {marketError}</p>}
 
@@ -681,8 +715,8 @@ export default function MarketWorkflowPanel() {
       {/* TAB 1: PRICES & NET RETURN */}
       {activeTab === 'overview' && (
         <div className="flex flex-col gap-5">
-          {/* Highlighted Top Recommendation */}
-          {topMarket && (
+          {/* Highlighted Top Recommendation (Farmer Net Return) */}
+          {isFarmer && topMarket && (
             <div className="rounded-2xl border border-emerald-300/80 bg-gradient-to-br from-[#064E3B] via-[#0A6845] to-[#0D7A51] text-white p-5 sm:p-6 shadow-md">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
@@ -716,8 +750,8 @@ export default function MarketWorkflowPanel() {
             </div>
           )}
 
-          {/* Market-wise Net-Return Comparison Table */}
-          {recommendation?.markets?.length > 0 && (
+          {/* Market-wise Net-Return Comparison Table (Farmer Net Return) */}
+          {isFarmer && recommendation?.markets?.length > 0 && (
             <Section
               title={`Verified Mandi Net-Return Rankings (${recommendation.markets.length} eligible yards)`}
               subtitle={`Ranked by (Modal Price × ${recommendation.quantity} kg) minus estimated road transport cost`}
@@ -795,12 +829,12 @@ export default function MarketWorkflowPanel() {
             </Section>
           )}
 
-          {recommendationError && (
+          {isFarmer && recommendationError && (
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs font-medium text-amber-900">
               Net-return comparison is unavailable: {recommendationError}. Stored price records remain visible below.
             </div>
           )}
-          {recommendation && !recommendation.recommendation && (
+          {isFarmer && recommendation && !recommendation.recommendation && (
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs font-medium text-amber-900">
               {recommendation.warning} {recommendation.missingRequirements?.length ? `Missing: ${recommendation.missingRequirements.join(', ')}.` : ''}
             </div>
@@ -1277,40 +1311,47 @@ export default function MarketWorkflowPanel() {
       {/* TAB 3: STORAGE & SALE WINDOW */}
       {activeTab === 'storage' && (
         <div className="flex flex-col gap-5">
-          <Section title="Sale-Window Simulation &amp; MSWC Verified Storage" subtitle="Compare selling today vs holding with storage &amp; spoilage assumptions">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
-              <Field label="Hold duration (months)" type="number" min="1" max="12" value={holdMonths} onChange={(e) => setHoldMonths(e.target.value)} />
-              <Field label="Storage cost (₹/quintal/mo)" type="number" min="0" value={storageRate} onChange={(e) => setStorageRate(e.target.value)} />
-              <Field label="Est. loss / spoilage (%/mo)" type="number" min="0" max="49" step="0.5" value={spoilageRate} onChange={(e) => setSpoilageRate(e.target.value)} />
-            </div>
-
-            {saleWindow?.available ? (
-              <div className="rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50/80 to-white p-4 text-xs text-indigo-950 mb-5">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 tabular-nums">
-                  <div className="rounded-xl bg-white border border-indigo-100 p-3">
-                    <p className="text-[11px] text-slate-500">Sell Now ({saleWindow.quantityKg} kg)</p>
-                    <p className="text-lg font-extrabold text-slate-900 mt-0.5">{formatInr(saleWindow.comparison.sellNowGrossInr)}</p>
-                    <p className="text-[11px] text-slate-500">Latest avg {formatInr(saleWindow.latestOfficialPrice)}/kg</p>
-                  </div>
-                  <div className="rounded-xl bg-white border border-indigo-200 p-3">
-                    <p className="text-[11px] text-indigo-700 font-semibold">Hold {saleWindow.holdMonths} mo ({MONTH_NAMES[saleWindow.targetMonth - 1]})</p>
-                    <p className="text-lg font-extrabold text-indigo-700 mt-0.5">{formatInr(saleWindow.comparison.holdProjectedNetAfterStorageInr)}</p>
-                    <p className="text-[11px] text-slate-500">After {formatInr(saleWindow.assumptions.totalStorageCostInr)} cost &amp; {saleWindow.assumptions.retainedQuantityKg} kg retained</p>
-                  </div>
-                  <div className="rounded-xl bg-indigo-900 text-white p-3">
-                    <p className="text-[11px] text-indigo-200">Estimated Spread</p>
-                    <p className="text-lg font-extrabold mt-0.5">
-                      {saleWindow.comparison.estimatedDifferenceInr >= 0 ? `+${formatInr(saleWindow.comparison.estimatedDifferenceInr)}` : formatInr(saleWindow.comparison.estimatedDifferenceInr)}
-                    </p>
-                    <p className="text-[11px] text-indigo-200">
-                      Peak {MONTH_NAMES[saleWindow.historicalPeakMonth.month - 1]} ({formatInr(saleWindow.historicalPeakMonth.historicalAvgModalPrice)}) · Low {MONTH_NAMES[saleWindow.historicalLowMonth.month - 1]}
-                    </p>
-                  </div>
+          <Section
+            title={isFarmer ? 'Sale-Window Simulation &amp; MSWC Verified Storage' : 'MSWC Verified Storage &amp; Warehouse Directory'}
+            subtitle={isFarmer ? 'Compare selling today vs holding with storage &amp; spoilage assumptions' : 'Manage registered and verified Maharashtra storage facilities'}
+          >
+            {isFarmer && (
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                  <Field label="Hold duration (months)" type="number" min="1" max="12" value={holdMonths} onChange={(e) => setHoldMonths(e.target.value)} />
+                  <Field label="Storage cost (₹/quintal/mo)" type="number" min="0" value={storageRate} onChange={(e) => setStorageRate(e.target.value)} />
+                  <Field label="Est. loss / spoilage (%/mo)" type="number" min="0" max="49" step="0.5" value={spoilageRate} onChange={(e) => setSpoilageRate(e.target.value)} />
                 </div>
-                <p className="mt-2.5 text-[11px] text-indigo-900">{saleWindow.warning}</p>
-              </div>
-            ) : (
-              saleWindow && <p className="mb-4 text-xs text-slate-600">{saleWindow.reason}</p>
+
+                {saleWindow?.available ? (
+                  <div className="rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50/80 to-white p-4 text-xs text-indigo-950 mb-5">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 tabular-nums">
+                      <div className="rounded-xl bg-white border border-indigo-100 p-3">
+                        <p className="text-[11px] text-slate-500">Sell Now ({saleWindow.quantityKg} kg)</p>
+                        <p className="text-lg font-extrabold text-slate-900 mt-0.5">{formatInr(saleWindow.comparison.sellNowGrossInr)}</p>
+                        <p className="text-[11px] text-slate-500">Latest avg {formatInr(saleWindow.latestOfficialPrice)}/kg</p>
+                      </div>
+                      <div className="rounded-xl bg-white border border-indigo-200 p-3">
+                        <p className="text-[11px] text-indigo-700 font-semibold">Hold {saleWindow.holdMonths} mo ({MONTH_NAMES[saleWindow.targetMonth - 1]})</p>
+                        <p className="text-lg font-extrabold text-indigo-700 mt-0.5">{formatInr(saleWindow.comparison.holdProjectedNetAfterStorageInr)}</p>
+                        <p className="text-[11px] text-slate-500">After {formatInr(saleWindow.assumptions.totalStorageCostInr)} cost &amp; {saleWindow.assumptions.retainedQuantityKg} kg retained</p>
+                      </div>
+                      <div className="rounded-xl bg-indigo-900 text-white p-3">
+                        <p className="text-[11px] text-indigo-200">Estimated Spread</p>
+                        <p className="text-lg font-extrabold mt-0.5">
+                          {saleWindow.comparison.estimatedDifferenceInr >= 0 ? `+${formatInr(saleWindow.comparison.estimatedDifferenceInr)}` : formatInr(saleWindow.comparison.estimatedDifferenceInr)}
+                        </p>
+                        <p className="text-[11px] text-indigo-200">
+                          Peak {MONTH_NAMES[saleWindow.historicalPeakMonth.month - 1]} ({formatInr(saleWindow.historicalPeakMonth.historicalAvgModalPrice)}) · Low {MONTH_NAMES[saleWindow.historicalLowMonth.month - 1]}
+                        </p>
+                      </div>
+                    </div>
+                    <p className="mt-2.5 text-[11px] text-indigo-900">{saleWindow.warning}</p>
+                  </div>
+                ) : (
+                  saleWindow && <p className="mb-4 text-xs text-slate-600">{saleWindow.reason}</p>
+                )}
+              </>
             )}
 
             {/* Filterable & Paginated Storage Directory */}
@@ -1357,9 +1398,11 @@ export default function MarketWorkflowPanel() {
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
                       <span className="font-bold text-slate-800 tabular-nums">₹{f.costPerQuintalPerMonth}/qtl/mo</span>
-                      <button type="button" onClick={() => setStorageRate(String(f.costPerQuintalPerMonth))} className="rounded-lg border border-indigo-200 bg-white px-2.5 py-1 text-[11px] font-bold text-indigo-700 hover:bg-indigo-50">
-                        Use rate
-                      </button>
+                      {isFarmer && (
+                        <button type="button" onClick={() => setStorageRate(String(f.costPerQuintalPerMonth))} className="rounded-lg border border-indigo-200 bg-white px-2.5 py-1 text-[11px] font-bold text-indigo-700 hover:bg-indigo-50">
+                          Use rate
+                        </button>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -1478,13 +1521,76 @@ export default function MarketWorkflowPanel() {
                     <span className="font-medium text-slate-900">
                       Offer #{offer.id} · <strong>{offer.crop}</strong> · {offer.quantity} kg @ <strong>₹{offer.unitPrice}/kg</strong> · {offer.otherParty}
                     </span>
-                    <div className="flex gap-2">
-                      <button disabled={busy} onClick={() => respondToOffer(offer, 'accept')} className="rounded-lg bg-[#0D7A51] hover:bg-[#0A6845] px-3 py-1.5 text-xs font-bold text-white">Accept</button>
-                      <button disabled={busy} onClick={() => respondToOffer(offer, 'counter')} className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700">Counter</button>
-                      <button disabled={busy} onClick={() => respondToOffer(offer, 'reject')} className="rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 px-3 py-1.5 text-xs font-bold text-red-700">Reject</button>
-                    </div>
+                    {offer.createdByRole === user?.role ? (
+                      <span className="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-800">
+                        Awaiting {user?.role === 'farmer' ? 'buyer' : 'farmer'} response
+                      </span>
+                    ) : (
+                      <div className="flex gap-2">
+                        <button disabled={busy} onClick={() => respondToOffer(offer, 'accept')} className="rounded-lg bg-[#0D7A51] hover:bg-[#0A6845] px-3 py-1.5 text-xs font-bold text-white">Accept</button>
+                        <button disabled={busy} onClick={() => respondToOffer(offer, 'counter')} className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700">Counter</button>
+                        <button disabled={busy} onClick={() => respondToOffer(offer, 'reject')} className="rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 px-3 py-1.5 text-xs font-bold text-red-700">Reject</button>
+                      </div>
+                    )}
                   </div>
                 ))}
+              </div>
+            )}
+
+            {dealHistory.length > 0 && (
+              <div className="mb-5 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    Deal History · Accepted / Rejected / Countered ({filteredDealHistory.length})
+                  </p>
+                  <div className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 p-0.5 text-[11px] font-bold">
+                    {[
+                      ['all', `All (${dealHistory.length})`],
+                      ['accepted', `Accepted (${dealHistory.filter((o) => o.status === 'accepted').length})`],
+                      ['rejected', `Rejected (${dealHistory.filter((o) => o.status === 'rejected').length})`],
+                      ['countered', `Countered (${dealHistory.filter((o) => o.status === 'countered').length})`],
+                    ].map(([statusKey, label]) => (
+                      <button
+                        key={statusKey}
+                        type="button"
+                        onClick={() => setOfferHistoryFilter(statusKey)}
+                        className={`px-2 py-1 rounded-lg transition-colors ${
+                          offerHistoryFilter === statusKey ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                {!filteredDealHistory.length ? (
+                  <p className="text-xs text-slate-500">No {offerHistoryFilter} offers yet.</p>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                    {filteredDealHistory.map((offer) => {
+                      const badgeCls = offer.status === 'accepted'
+                        ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                        : offer.status === 'rejected'
+                          ? 'bg-red-100 text-red-700 border-red-200'
+                          : 'bg-blue-100 text-blue-700 border-blue-200';
+                      return (
+                        <div key={offer.id} className="rounded-xl border border-slate-200/80 bg-white p-3 text-xs flex flex-wrap items-center justify-between gap-2">
+                          <div>
+                            <p className="font-bold text-slate-900">
+                              Offer #{offer.id} · {offer.crop} ({offer.quantity} kg @ ₹{offer.unitPrice}/kg)
+                            </p>
+                            <p className="text-[11px] text-slate-500 mt-0.5">
+                              With {offer.otherParty}{offer.message ? ` · "${offer.message}"` : ''}
+                            </p>
+                          </div>
+                          <span className={`px-2.5 py-0.5 rounded-full border text-[10px] font-extrabold uppercase ${badgeCls}`}>
+                            {offer.status}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             )}
 

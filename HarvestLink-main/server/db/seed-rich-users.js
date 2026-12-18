@@ -360,25 +360,40 @@ async function upsertUsersAndSeedMarketplace() {
           userIdsByEmail['shilpi.farmer@harvestlink.in'],
         ]
       );
-      // Open offers ready for farmer/buyer action in UI
-      await client.query(
+      // Open, countered & rejected offers ready for farmer/buyer action & deal history
+      const adarshAcceptedOffer = await client.query(
         `INSERT INTO buyer_offers (demand_id, listing_id, buyer_id, farmer_id, quantity, unit_price, message, created_by_role, status)
-         VALUES ($1, $2, $3, $4, 1100, 71.50, 'Ready for pickup from Ahilyanagar FPO godown.', 'buyer', 'proposed')`,
+         VALUES ($1, $2, $3, $4, 1500, 28.00, 'Ahilyanagar Grade-A wheat batch confirmed.', 'buyer', 'accepted') RETURNING id`,
         [
-          demandIds['jaya.buyer@harvestlink.in:Soyabean'],
-          listingIds['adarsh.farmer@harvestlink.in:Soyabean'],
-          userIdsByEmail['jaya.buyer@harvestlink.in'],
+          demandIds['ajay.buyer@harvestlink.in:Wheat'],
+          listingIds['adarsh.farmer@harvestlink.in:Wheat'],
+          userIdsByEmail['ajay.buyer@harvestlink.in'],
           userIdsByEmail['adarsh.farmer@harvestlink.in'],
         ]
       );
       await client.query(
         `INSERT INTO buyer_offers (demand_id, listing_id, buyer_id, farmer_id, quantity, unit_price, message, created_by_role, status)
-         VALUES ($1, $2, $3, $4, 650, 22.50, 'Immediate Chakan loading tomorrow morning.', 'buyer', 'proposed')`,
+         VALUES
+           ($1, $2, $3, $4, 1100, 71.50, 'Ready for pickup from Ahilyanagar FPO godown.', 'buyer', 'proposed'),
+           ($1, $2, $3, $4, 600,  63.00, 'Rejected: below Godavari FPO Grade-A floor price.', 'buyer', 'rejected'),
+           ($5, $6, $7, $8, 650,  22.50, 'Immediate Chakan loading tomorrow morning.', 'buyer', 'proposed'),
+           ($5, $6, $9, $8, 300,  17.50, 'Rejected: Chakan mandi rate higher.', 'buyer', 'rejected'),
+           ($10, $11, $9, $12, 400, 29.00, 'Rejected: below Nashik Grade-A modal price.', 'buyer', 'rejected'),
+           ($10, $11, $13, $12, 500, 34.00, 'Countered with Sahyadri FPO final lot rate.', 'buyer', 'countered')`,
         [
+          demandIds['jaya.buyer@harvestlink.in:Soyabean'],
+          listingIds['adarsh.farmer@harvestlink.in:Soyabean'],
+          userIdsByEmail['jaya.buyer@harvestlink.in'],
+          userIdsByEmail['adarsh.farmer@harvestlink.in'],
           demandIds['trisha.buyer@harvestlink.in:Tomato'],
           listingIds['satyam.farmer@harvestlink.in:Tomato'],
           userIdsByEmail['trisha.buyer@harvestlink.in'],
           userIdsByEmail['satyam.farmer@harvestlink.in'],
+          userIdsByEmail['ajay.buyer@harvestlink.in'],
+          demandIds['shikha.buyer@harvestlink.in:Onion'],
+          listingIds['shilpi.farmer@harvestlink.in:Onion'],
+          userIdsByEmail['shilpi.farmer@harvestlink.in'],
+          userIdsByEmail['shikha.buyer@harvestlink.in'],
         ]
       );
 
@@ -416,6 +431,17 @@ async function upsertUsersAndSeedMarketplace() {
           userIdsByEmail['shilpi.farmer@harvestlink.in'],
         ]
       );
+      const order4Adarsh = await client.query(
+        `INSERT INTO orders (offer_id, demand_id, listing_id, buyer_id, farmer_id, quantity, unit_price, total_amount, status, payment_status, delivery_status)
+         VALUES ($1, $2, $3, $4, $5, 1500, 28.00, 42000, 'in_transit', 'paid', 'in_transit') RETURNING id`,
+        [
+          adarshAcceptedOffer.rows[0].id,
+          demandIds['ajay.buyer@harvestlink.in:Wheat'],
+          listingIds['adarsh.farmer@harvestlink.in:Wheat'],
+          userIdsByEmail['ajay.buyer@harvestlink.in'],
+          userIdsByEmail['adarsh.farmer@harvestlink.in'],
+        ]
+      );
 
       // Deliveries with real vehicle assignments & GPS positions along Maharashtra corridors
       const ramId = userIdsByEmail['ram.logistics@harvestlink.in'];
@@ -429,11 +455,12 @@ async function upsertUsersAndSeedMarketplace() {
            vehicle_number, driver_name, driver_phone, current_lat, current_lng, speed_kmph, heading_deg, telemetry_source, last_ping_at
          )
          VALUES
-           ($1, $4, 2000, 38.4, 460.80, 48, 'delivered',   'MH09-4418', 'Ramesh Shinde', '+91-98230-11408', 16.8539, 74.5860, 0.0,   72,  'gps_hardware', $6),
-           ($2, $4, 2000, 34.2, 410.40, 52, 'in_transit',  'MH12-8924', 'Mahesh Kadam',  '+91-98224-55219', 18.6380, 73.8540, 46.5,  182, 'gps_hardware', $7),
-           ($3, $5, 2000, 168.5, 2022.00, 195, 'assigned', 'MH15-3107', 'Suresh Pawar',  '+91-98501-77832', 20.0110, 73.7903, 0.0,   218, 'gps_hardware', $8)
+           ($1,  $5, 2000, 38.4, 460.80, 48, 'delivered',   'MH09-4418', 'Ramesh Shinde',  '+91-98230-11408', 16.8539, 74.5860, 0.0,  72,  'gps_hardware', $7),
+           ($2,  $5, 2000, 34.2, 410.40, 52, 'in_transit',  'MH12-8924', 'Mahesh Kadam',   '+91-98224-55219', 18.6380, 73.8540, 46.5, 182, 'gps_hardware', $8),
+           ($3,  $6, 2000, 168.5, 2022.00, 195, 'assigned', 'MH15-3107', 'Suresh Pawar',   '+91-98501-77832', 20.0110, 73.7903, 0.0,  218, 'gps_hardware', $9),
+           ($4,  $6, 2000, 118.2, 1418.40, 145, 'in_transit', 'MH16-7742', 'Ganesh Bhosale', '+91-98225-66310', 19.5140, 75.0420, 52.0, 38, 'gps_hardware', $10)
          RETURNING id, order_id`,
-        [order1.rows[0].id, order2.rows[0].id, order3.rows[0].id, ramId, gopalId, minsAgo(180), minsAgo(2), minsAgo(12)]
+        [order1.rows[0].id, order2.rows[0].id, order3.rows[0].id, order4Adarsh.rows[0].id, ramId, gopalId, minsAgo(180), minsAgo(2), minsAgo(12), minsAgo(4)]
       );
       const delByOrder = Object.fromEntries(deliveryRows.map((d) => [d.order_id, d.id]));
 
@@ -441,18 +468,37 @@ async function upsertUsersAndSeedMarketplace() {
       await client.query(
         `INSERT INTO delivery_gps_pings (delivery_id, order_id, lat, lng, speed_kmph, heading_deg, source, recorded_by, recorded_at)
          VALUES
-           ($1,  $4, 16.6945, 74.2721, 18.0, 68,  'gps_hardware', $7, $9),
-           ($1,  $4, 16.7685, 74.4210, 44.0, 70,  'gps_hardware', $7, $10),
-           ($1,  $4, 16.8539, 74.5860, 0.0,  72,  'gps_hardware', $7, $11),
-           ($2,  $5, 18.7655, 73.8661, 22.0, 178, 'gps_hardware', $7, $12),
-           ($2,  $5, 18.6980, 73.8595, 48.2, 180, 'gps_hardware', $7, $13),
-           ($2,  $5, 18.6380, 73.8540, 46.5, 182, 'gps_hardware', $7, $14),
-           ($3,  $6, 20.0110, 73.7903, 0.0,  218, 'gps_hardware', $8, $15)`,
+           ($1,  $5, 16.6945, 74.2721, 18.0, 68,  'gps_hardware', $9, $11),
+           ($1,  $5, 16.7685, 74.4210, 44.0, 70,  'gps_hardware', $9, $12),
+           ($1,  $5, 16.8539, 74.5860, 0.0,  72,  'gps_hardware', $9, $13),
+           ($2,  $6, 18.7655, 73.8661, 22.0, 178, 'gps_hardware', $9, $14),
+           ($2,  $6, 18.6980, 73.8595, 48.2, 180, 'gps_hardware', $9, $15),
+           ($2,  $6, 18.6380, 73.8540, 46.5, 182, 'gps_hardware', $9, $16),
+           ($3,  $7, 20.0110, 73.7903, 0.0,  218, 'gps_hardware', $10, $17),
+           ($4,  $8, 19.0845, 74.7419, 28.0, 34,  'gps_hardware', $10, $18),
+           ($4,  $8, 19.5140, 75.0420, 52.0, 38,  'gps_hardware', $10, $19)`,
         [
           delByOrder[order1.rows[0].id],
           delByOrder[order2.rows[0].id],
           delByOrder[order3.rows[0].id],
+          delByOrder[order4Adarsh.rows[0].id],
           order1.rows[0].id,
+          order2.rows[0].id,
+          order3.rows[0].id,
+          order4Adarsh.rows[0].id,
+          ramId,
+          gopalId,
+          minsAgo(240),
+          minsAgo(210),
+          minsAgo(180),
+          minsAgo(24),
+          minsAgo(12),
+          minsAgo(2),
+          minsAgo(12),
+          minsAgo(35),
+          minsAgo(4),
+        ]
+      );
           order2.rows[0].id,
           order3.rows[0].id,
           ramId,

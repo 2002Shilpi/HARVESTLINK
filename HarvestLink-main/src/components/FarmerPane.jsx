@@ -5,12 +5,16 @@ import { useI18n } from '../context/I18nContext';
 import { summarizeOfficialMarketPrices } from '../lib/market-chat';
 
 const CROPS = [
-  { value: 'tomato',  label: '🍅 Tomato',  name: 'Tomato'  },
-  { value: 'onion',   label: '🧅 Onion',   name: 'Onion'   },
-  { value: 'potato',  label: '🥔 Potato',  name: 'Potato'  },
-  { value: 'wheat',   label: '🌾 Wheat',   name: 'Wheat'   },
-  { value: 'chilli',  label: '🌶 Chilli',  name: 'Chilli'  },
-  { value: 'brinjal', label: '🍆 Brinjal', name: 'Brinjal' },
+  { value: 'tomato',  label: '🍅 Tomato',        name: 'Tomato'  },
+  { value: 'onion',   label: '🧅 Onion',         name: 'Onion'   },
+  { value: 'potato',  label: '🥔 Potato',        name: 'Potato'  },
+  { value: 'wheat',   label: '🌾 Wheat',         name: 'Wheat'   },
+  { value: 'chilli',  label: '🌶 Chilli',        name: 'Chilli'  },
+  { value: 'brinjal', label: '🍆 Brinjal',       name: 'Brinjal' },
+  { value: 'banana',  label: '🍌 Banana',        name: 'Banana'  },
+  { value: 'maize',   label: '🌽 Maize',         name: 'Maize'   },
+  { value: 'ginger',  label: '🫚 Ginger(Green)', name: 'Ginger(Green)' },
+  { value: 'cabbage', label: '🥬 Cabbage',       name: 'Cabbage' },
 ];
 
 export default function FarmerPane({ voiceCrop, voiceQty, clearVoice, onVoice, onEdit }) {
